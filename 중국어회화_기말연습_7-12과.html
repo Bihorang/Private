@@ -1,0 +1,2011 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="초급중국어회화 7~12과 문법, 본문, 작문, 단어 학습과 기말 연습. 보기형 빈칸, 문법 고치기, 빈칸 직접 쓰기, 중문 작문 54문항.">
+  <title>초급중국어회화 기말 학습 · 7~12과</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ec;
+      --surface: #fffefa;
+      --ink: #162a27;
+      --muted: #52635d;
+      --line: #dcded5;
+      --accent: #15634e;
+      --accent-dark: #0c4939;
+      --accent-soft: #e5f2e9;
+      --mistake: #a23832;
+      --mistake-soft: #fbece8;
+      --review: #805014;
+      --review-soft: #fbf0db;
+      --radius: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    button, select, textarea { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #237d68; outline-offset: 3px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 34px; }
+    .masthead { background: #153b32; color: #fffef9; }
+    .masthead .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 26px; min-height: 112px; padding-block: 20px;
+    }
+    .course { margin: 0 0 5px; color: #c7ded2; font-size: .88rem; font-weight: 650; }
+    h1 { margin: 0; font-size: clamp(1.58rem, 4vw, 2.22rem); letter-spacing: -.045em; line-height: 1.18; }
+    .course-progress { width: 178px; flex: 0 0 auto; }
+    .course-progress label {
+      display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+      color: #e2eee7; font-size: .81rem; font-weight: 650;
+    }
+    progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 20px; background: #426359; }
+    progress::-webkit-progress-bar { background: #426359; border-radius: 20px; }
+    progress::-webkit-progress-value { background: #b3e0bf; border-radius: 20px; }
+    progress::-moz-progress-bar { background: #b3e0bf; border-radius: 20px; }
+
+    main.wrap { padding-block: 26px 42px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 21px; }
+    .types { display: flex; gap: 5px; flex-wrap: wrap; }
+    .type, .lesson-filter select {
+      min-height: 42px; border: 1px solid transparent; border-radius: 10px; background: transparent;
+      color: var(--muted); padding: 7px 12px; font-size: .88rem; font-weight: 700; white-space: nowrap;
+    }
+    .type[aria-pressed=true] { background: var(--surface); border-color: #c6d6cc; color: var(--accent-dark); }
+    .type:hover, .light:hover, .text-button:hover { background: #ebeee7; color: var(--ink); }
+    .lesson-filter { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .83rem; color: var(--muted); font-weight: 700; }
+    .lesson-filter select { background: var(--surface); border-color: var(--line); color: var(--ink); min-width: 96px; cursor: pointer; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; align-items: start; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .quiz { overflow: clip; }
+    .question-area { padding: 27px 32px 25px; }
+    .question-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; }
+    .lesson-tag { padding: 4px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-dark); font-size: .83rem; font-weight: 750; }
+    .question-type, .source-line { color: var(--muted); font-size: .82rem; font-weight: 650; }
+    .source-line { margin-left: auto; font-weight: 500; }
+    .instruction { margin: 19px 0 9px; font-size: 1rem; line-height: 1.55; }
+    .prompt { margin: 0; font-size: clamp(1.42rem, 3vw, 2rem); line-height: 1.6; letter-spacing: -.023em; font-weight: 750; overflow-wrap: anywhere; }
+    :lang(zh-Hans) { font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+    .slot {
+      display: inline-block; min-width: 2.65em; margin-inline: .12em; border-bottom: 2px solid #639786;
+      border-radius: 5px 5px 0 0; background: var(--accent-soft); color: var(--accent-dark);
+      vertical-align: baseline; text-align: center; font-size: .85em;
+    }
+    .meaning, .note { margin: 8px 0 0; color: var(--muted); font-size: .94rem; line-height: 1.6; }
+    .note { margin-top: 6px; }
+    .cue-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 11px; }
+    .cue-value { font-weight: 680; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-dark); }
+    form { margin-top: 22px; }
+    fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .option {
+      position: relative; display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 9px 13px;
+      border: 1px solid var(--line); border-radius: 10px; background: #faf9f4; cursor: pointer;
+      color: var(--ink); font-size: 1.08rem; font-weight: 650; overflow-wrap: anywhere;
+    }
+    .option:hover { border-color: #8eb4a5; background: #edf5ed; }
+    .option:has(input:checked) { border-color: #408470; background: var(--accent-soft); color: var(--accent-dark); }
+    .option:has(input:focus-visible) { outline: 3px solid #237d68; outline-offset: 2px; }
+    .option input { appearance: none; flex: 0 0 16px; width: 16px; height: 16px; margin: 0; border: 1.5px solid #7b8b83; border-radius: 50%; background: white; }
+    .option input:checked { border: 5px solid var(--accent); }
+    .input-label { display: block; margin-bottom: 7px; font-size: .84rem; font-weight: 750; }
+    textarea {
+      display: block; width: 100%; min-height: 60px; max-height: 220px; padding: 11px 13px;
+      resize: vertical; border: 1px solid #a4b2a9; background: #fff; border-radius: 10px; color: var(--ink);
+      font-size: 1.22rem; line-height: 1.5;
+    }
+    textarea::placeholder { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; font-size: .9rem; color: #67766e; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .primary, .light, .text-button, .review-toggle {
+      min-height: 42px; padding: 8px 14px; border: 1px solid transparent; border-radius: 9px;
+      font-size: .87rem; font-weight: 750; line-height: 1.35;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .primary:hover { background: var(--accent-dark); }
+    .light { background: var(--surface); border-color: var(--line); color: var(--ink); }
+    .light:disabled, .review-toggle:disabled { opacity: .55; }
+    .text-button { color: var(--accent-dark); background: transparent; padding-inline: 8px; }
+    .input-message { margin: 8px 0 0; color: var(--mistake); font-size: .86rem; }
+    .input-message:empty { display: none; }
+    .feedback { margin-top: 20px; padding: 15px 17px; border-left: 3px solid #678477; border-radius: 8px; background: #edf1eb; }
+    .feedback[data-result=correct], .feedback[data-result=selfCorrect] { background: var(--accent-soft); border-color: var(--accent); }
+    .feedback[data-result=wrong] { background: var(--mistake-soft); border-color: var(--mistake); }
+    .feedback[data-result=compare] { background: var(--review-soft); border-color: var(--review); }
+    .feedback h3 { margin: 0 0 8px; font-size: .92rem; }
+    .feedback[data-result=correct] h3, .feedback[data-result=selfCorrect] h3 { color: var(--accent-dark); }
+    .feedback[data-result=wrong] h3 { color: var(--mistake); }
+    .feedback[data-result=compare] h3 { color: var(--review); }
+    .answer { font-weight: 750; font-size: 1.19rem; overflow-wrap: anywhere; }
+    .feedback p { margin: 5px 0 0; font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .feedback .pinyin { color: var(--muted); }
+    .self-grade .light { min-height: 38px; }
+    .quiz-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 22px; border-top: 1px solid var(--line); background: #fbfaf5;
+    }
+    .position { color: var(--muted); font-size: .87rem; font-weight: 730; font-variant-numeric: tabular-nums; }
+    .empty { padding: 28px 32px; }
+    .empty .instruction { margin-top: 0; }
+
+    .navigator { padding: 21px 17px 17px; }
+    .navigator h2 { margin: 0; font-size: 1.04rem; letter-spacing: -.015em; }
+    .summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin: 11px 0 12px; color: var(--muted); font-size: .78rem; }
+    .summary strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .number-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .number {
+      display: grid; place-items: center; min-height: 31px; padding: 2px; border: 1px solid #dde0d8;
+      color: var(--muted); border-radius: 6px; background: #faf9f5; font-size: .77rem; font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+    .number:hover { border-color: #78a393; }
+    .number[data-status=correct], .number[data-status=selfCorrect] { color: var(--accent-dark); background: var(--accent-soft); border-color: #a4cbb7; }
+    .number[data-status=wrong] { color: var(--mistake); background: var(--mistake-soft); border-color: #e0acaa; }
+    .number[data-status=compare], .number[data-status=seen] { color: var(--review); background: var(--review-soft); border-color: #e6ca9d; }
+    .number[aria-current=step] { box-shadow: inset 0 0 0 2px var(--accent); }
+    .review-toggle { width: 100%; margin-top: 14px; border-color: #c5d7ca; color: var(--accent-dark); background: #f1f7f0; }
+    .review-toggle:hover:not(:disabled) { background: #e4f1e6; }
+    .legend { margin: 11px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.6; }
+    .round-bar {
+      margin-bottom: 14px; padding: 9px 14px; border-radius: 10px; background: var(--accent-soft);
+      color: var(--accent-dark); display: flex; justify-content: space-between;
+      flex-wrap: wrap; align-items: center; gap: 6px; font-size: .88rem; font-weight: 700;
+    }
+    .round-bar button { min-height: 34px; padding-block: 5px; }
+    #repeat { width: 100%; margin-top: 8px; }
+    #scope-result { margin: 12px 0 0; color: var(--accent-dark); font-size: .85rem; font-weight: 650; line-height: 1.55; }
+    .prompt:lang(ko) { word-break: keep-all; }
+    .feedback .model-label { margin: 8px 0 3px; font-size: .78rem; color: var(--muted); font-weight: 700; }
+    .footer { margin: 17px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+    .storage-note { margin: 8px 0 0; color: var(--review); font-size: .83rem; }
+
+    @media (max-width: 820px) {
+      .wrap { padding-inline: 24px; }
+      .layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; }
+      .question-area { padding-inline: 23px; }
+      .type { padding-inline: 8px; font-size: .82rem; }
+    }
+    @media (max-width: 690px) {
+      .wrap { padding-inline: 16px; }
+      .masthead .wrap { min-height: 99px; }
+      .course-progress { width: 100px; }
+      .course-progress label { font-size: .72rem; gap: 4px; }
+      main.wrap { padding-block: 16px 28px; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .toolbar { margin-bottom: 13px; gap: 8px; flex-wrap: wrap; }
+      .types { gap: 4px; }
+      .type { min-height: 38px; padding-inline: 7px; }
+      .lesson-filter select { min-height: 36px; }
+      .question-area { padding: 19px 17px; }
+      .quiz-footer { padding-inline: 12px; }
+      .navigator { padding: 16px; }
+      .number-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+      .number { min-height: 35px; }
+    }
+    @media (max-width: 380px) {
+      .masthead .wrap { gap: 11px; }
+      .course-progress { width: 86px; }
+      .course { font-size: .76rem; }
+      .number-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+    .masthead > .wrap { min-height: 98px; padding-bottom: 14px; }
+    .sections .wrap {
+      display:flex; min-height:0; padding-block:0; justify-content:flex-start; gap:clamp(8px, 3vw, 36px);
+    }
+    .sections button {
+      min-height:48px; padding:0 4px; background:none; border:0; border-bottom:3px solid transparent;
+      font-weight:700; color:#c6dcd3; white-space:nowrap; font-size:1rem;
+    }
+    .sections button[aria-current=page] { border-color:#c6e89d; color:white; }
+    .sections button:hover { color:white; }
+    .sections button:focus-visible { outline-color:#c6e89d; outline-offset:-2px; }
+    #study { --sub:#f6f7f1; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+    #study h2, #study h3, #study h4, #study p { margin:0; }
+    #study button { line-height:1.4; }
+    #study-heading, .spread, .cluster, .switches, #study-next, .lesson-line, .word-tools {
+      display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+    }
+    #study-heading, .spread, #study-next { justify-content:space-between; }
+    #study-heading { gap:12px; }
+    #study-title { font-size:clamp(1.32rem, 3vw, 1.6rem); letter-spacing:-.035em; }
+    .switches { gap:4px; }
+    .switches button, .chip {
+      border:1px solid transparent; background:transparent; color:var(--muted); padding:7px 11px;
+      border-radius:9px; font-size:.86rem; font-weight:700; min-height:38px;
+    }
+    .switches button:hover, .chip:hover { background:#e8eee6; }
+    .switches button[aria-pressed=true], .chip[aria-pressed=true] {
+      color:var(--accent-dark); background:var(--accent-soft); border-color:#b1cfbf;
+    }
+    #chapters button { padding-inline:13px; font-variant-numeric:tabular-nums; }
+    #chapters button[aria-pressed=true] { color:white; background:var(--accent); border-color:var(--accent); }
+    #study-controls { margin:16px 0 0; padding:12px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
+    .study-meta { color:var(--muted); font-size:.83rem; }
+    .study-label { color:var(--accent-dark); font-weight:720; font-size:.85rem; }
+    .lesson-line { margin:26px 0 12px; gap:8px 11px; }
+    .lesson-line h3 { font-size:1.12rem; font-weight:730; letter-spacing:-.02em; }
+    .lesson-line .study-meta { margin-left:auto; }
+    .study-box { padding:22px 24px; border-radius:16px; }
+    .rule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .rule h4 { font-size:1.25rem; letter-spacing:-.015em; }
+    #study .rule-desc { margin:10px 0 14px; font-size:.95rem; line-height:1.8; }
+    .rule-desc strong, .tip strong { color:var(--accent-dark); font-weight:750; }
+    .sample { padding:11px 0; border-top:1px solid #e5e8de; }
+    .sample:last-child { padding-bottom:0; }
+    .zh-line { font-size:1.24rem; font-weight:600; line-height:1.65; }
+    .translation { color:#425750; font-size:.94rem; }
+    #study .tip { margin-top:12px; padding:16px 20px; background:#e8eee4; border-radius:12px; font-size:.9rem; }
+    .tip b { color:var(--accent-dark); margin-right:10px; }
+    .recall { color:var(--accent-dark); background:var(--accent-soft); padding:5px 11px; min-height:34px; border:0; border-radius:6px; font-size:.85rem; font-weight:660; }
+    .reading-block { padding-block:0; }
+    .reading-row { display:grid; grid-template-columns:32px 1fr; gap:10px; padding:20px 0; align-items:baseline; }
+    .reading-row + .reading-row { border-top:1px solid #e5e8de; }
+    .line-no { font-variant-numeric:tabular-nums; font-size:.83rem; font-weight:650; color:#5a786c; }
+    .reading-row .zh-line { font-size:clamp(1.22rem, 2.8vw, 1.5rem); }
+    #study .reading-row .translation, #study .reading-row .recall { margin-top:7px; }
+    #study .roman { color:#266553; font-size:.98rem; margin-top:4px; line-height:1.55; word-break:normal; }
+    .writing { margin-bottom:12px; }
+    .writing h4 { font-size:1.08rem; }
+    #study .writing textarea { margin:12px 0; min-height:58px; }
+    .writing .actions { margin-top:8px; }
+    #study .writing .model { margin-top:15px; padding:15px; background:var(--sub); border-radius:10px; }
+    #study .writing .model p + p { margin-top:6px; }
+    .writing .hint { color:var(--accent-dark); font-weight:700; font-size:1.12rem; }
+    .word-tools { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+    .word-tools input, .word-tools select { font:inherit; padding:9px 11px; min-height:42px; font-size:.9rem; background:white; color:var(--ink); border:1px solid #bccac1; border-radius:9px; }
+    .word-tools input { min-width:0; flex:1 1 220px; }
+    .word-tools input::placeholder { color:#61766c; }
+    #study .word-count { margin:18px 0 10px; font-size:.9rem; color:var(--muted); }
+    .vocab { overflow:hidden; border-radius:14px; }
+    .v-row { display:grid; grid-template-columns:1.03fr 1fr 1.45fr 70px; gap:12px; align-items:center; padding:13px 20px; }
+    .v-row + .v-row { border-top:1px solid #e6e8e1; }
+    .v-head { background:#e8eee5; font-size:.85rem; color:#314f45; font-weight:740; }
+    .v-head span:last-child { text-align:center; }
+    .v-row small { display:block; color:var(--muted); font-size:.74rem; }
+    .v-row .roman { word-break:normal; }
+    .v-row button { justify-self:start; }
+    .v-row .known { justify-self:stretch; padding-inline:4px; border-color:#d3ddd3; }
+    .flash { text-align:center; padding:24px clamp(12px, 4vw, 38px); }
+    .card-face { display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; min-height:265px; padding:24px 0; }
+    .card-face .front { font-size:clamp(1.6rem, 5vw, 2.6rem); line-height:1.4; font-weight:700; }
+    .card-face .back { font-size:1.35rem; font-weight:650; }
+    .flash .spread:last-child { border-top:1px solid var(--line); padding-top:18px; justify-content:center; }
+    #study-next { margin-top:20px; }
+    #study-next button:disabled { opacity:.48; }
+    @media(max-width:760px) {
+      .rule-grid { grid-template-columns:minmax(0,1fr); }
+      .study-box { padding:17px 16px; }
+      .reading-block { padding-block:0; }
+      .reading-row { grid-template-columns:22px 1fr; gap:5px; }
+      .v-head { display:none; }
+      .v-row:not(.v-head) { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 61px; padding:12px 13px; gap:3px 8px; }
+      .v-row .def { grid-column:1 / 3; }
+      .v-row .known { grid-area:1 / 3 / 3 / 4; }
+      .v-row .zh-line { font-size:1.12rem; }
+      #study .v-row .roman { font-size:.9rem; }
+      #study-controls { padding:10px; }
+      #chapters button, .switches button, .chip { font-size:.82rem; padding-inline:8px; }
+      .lesson-line .study-meta { margin-left:0; }
+    }
+    @media(max-width:540px) {
+      .sections .wrap { gap:0; justify-content:space-between; }
+      .sections button { font-size:.87rem; padding-inline:2px; }
+      #chapters { width:100%; display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+      #chapters button { min-width:0; padding-inline:0; }
+      #study .actions button, .flash button { padding-inline:9px; font-size:.82rem; }
+      .word-tools input { width:100%; flex-basis:100%; font-size:1rem; }
+      .study-meta { font-size:.8rem; }
+      .reading-row .zh-line { line-height:1.6; }
+      .writing h4 { font-size:1rem; }
+    }
+    .sections { position:sticky; top:0; z-index:4; background:#153b32; }
+    html { scroll-padding-top:62px; }
+    #study .sample .recall { margin-top:6px; }
+    .sections .wrap { display:flex; align-items:center; }
+    #study .study-box, #study .v-row, #study .reading-row { min-width:0; }
+    #study .word-count { font-variant-numeric:tabular-nums; }
+    @media(max-width:540px) {
+      .sections .wrap { gap:0; justify-content:space-between; }
+      .course-progress label { font-size:.69rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div>
+        <p class="course">초급중국어회화 · 7~12과</p>
+        <h1>기말 학습 노트</h1>
+      </div>
+      <div class="course-progress">
+        <label for="progress"><span>문제 풀이</span><span id="global-count"></span></label>
+        <progress id="progress" value="0" max="54"></progress>
+      </div>
+    </div>
+  </header>
+    <nav class="sections" aria-label="학습 페이지">
+      <div class="wrap" id="pages">
+        <button type="button" data-page="grammar">문법</button>
+        <button type="button" data-page="reading">본문</button>
+        <button type="button" data-page="writing">4번 작문</button>
+        <button type="button" data-page="words">단어</button>
+        <button type="button" data-page="quiz">연습문제</button>
+      </div>
+    </nav>
+
+  <main class="wrap">
+    <section id="study" hidden aria-labelledby="study-title">
+      <div id="study-heading">
+        <h2 id="study-title"></h2>
+        <div id="chapters" class="switches" role="group" aria-label="학습 범위"></div>
+      </div>
+      <div id="study-controls"></div>
+      <div id="study-main"></div>
+      <div id="study-next"></div>
+    </section>
+    <section id="quiz-page" aria-label="연습문제">
+    <div class="toolbar">
+      <div class="types" role="group" aria-label="문제 유형">
+        <button class="type" type="button" data-type="all" aria-pressed="true">전체</button>
+        <button class="type" type="button" data-type="choice" aria-pressed="false">보기형 빈칸</button>
+        <button class="type" type="button" data-type="fix" aria-pressed="false">문법 고치기</button>
+        <button class="type" type="button" data-type="blank" aria-pressed="false">빈칸 직접 쓰기</button>
+        <button class="type" type="button" data-type="write" aria-pressed="false">중문 작문</button>
+      </div>
+      <label class="lesson-filter">범위
+        <select id="lesson">
+          <option value="all">전 범위</option>
+          <option value="7">7과</option><option value="8">8과</option><option value="9">9과</option>
+          <option value="10">10과</option><option value="11">11과</option><option value="12">12과</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="round-bar" id="round-bar" hidden>
+      <span id="round-title"></span>
+      <button class="light" type="button" id="exit-round">일반 목록으로</button>
+    </div>
+    <div class="layout">
+      <section class="panel quiz" aria-labelledby="instruction">
+        <div class="question-area" id="question">
+          <div class="question-meta">
+            <span class="lesson-tag" id="lesson-tag"></span>
+            <span class="question-type" id="question-type"></span>
+            <span class="source-line" id="source-line"></span>
+          </div>
+          <h2 class="instruction" id="instruction" tabindex="-1"></h2>
+          <p class="prompt" id="prompt"></p>
+          <p class="meaning" id="meaning"></p>
+          <p class="note" id="note"></p>
+          <div class="cue-line" id="cue-line" hidden>
+            <button class="text-button" type="button" id="cue-button" aria-expanded="false" aria-controls="cue-value">지정 표현 보기</button>
+            <span class="cue-value" id="cue-value" lang="zh-Hans" hidden></span>
+          </div>
+          <form id="answer-form" aria-labelledby="instruction">
+            <fieldset id="choice-field" hidden>
+              <legend class="sr-only">빈칸에 넣을 표현</legend>
+              <div class="options" id="options"></div>
+            </fieldset>
+            <div id="text-field" hidden>
+              <label class="input-label" for="answer-input" id="answer-label">중국어 답안</label>
+              <textarea id="answer-input" lang="zh-Hans" rows="2" maxlength="180" spellcheck="false" autocorrect="off" autocomplete="off" aria-describedby="input-message"></textarea>
+            </div>
+            <div class="actions">
+              <button class="primary" id="check" type="submit">채점하기</button>
+              <button class="text-button" type="button" id="reveal">정답 보기</button>
+            </div>
+            <p class="input-message" id="input-message" role="status"></p>
+          </form>
+          <div class="feedback" id="feedback" hidden>
+            <div id="feedback-copy" aria-live="polite" aria-atomic="true"></div>
+            <div class="actions self-grade" id="self-grade" hidden>
+              <button class="light" type="button" id="self-correct">맞은 것으로 표시</button>
+              <button class="light" type="button" id="self-wrong">오답으로 표시</button>
+            </div>
+          </div>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <h2 class="instruction" tabindex="-1" id="empty-title">이 범위에 다시 볼 문제가 없어요.</h2>
+          <button class="light" type="button" id="back-to-all">문제 목록으로</button>
+        </div>
+        <div class="quiz-footer" id="quiz-footer">
+          <button class="light" id="previous" type="button">← 이전</button>
+          <span class="position" id="position"></span>
+          <button class="light" id="next" type="button">다음 문제 →</button>
+        </div>
+      </section>
+
+      <nav class="panel navigator" aria-labelledby="navigator-title">
+        <h2 id="navigator-title">문제 이동</h2>
+        <div class="summary">
+          <span>확인 <strong id="scope-count">0/54</strong></span>
+          <span>정답 <strong id="correct-count">0</strong></span>
+          <span>오답 <strong id="wrong-count">0</strong></span>
+        </div>
+        <div class="number-grid" id="number-grid"></div>
+        <p id="scope-result" role="status" hidden></p>
+        <button class="review-toggle" type="button" id="review-toggle" aria-pressed="false">다시 볼 문제</button>
+        <button class="light" type="button" id="repeat" hidden>선택 범위 다시 풀기</button>
+        <p class="legend" id="review-help">오답, 답안을 비교 중인 문제, 정답만 본 문제를 모아 다시 풀 수 있어요.</p>
+      </nav>
+    </div>
+    </section>
+    <p class="footer">범위 · 『최신 개정 스피킹 중국어 STEP 2』 7~12과</p>
+    <p class="storage-note" id="storage-note" hidden>이 브라우저에서는 복습 기록을 저장할 수 없습니다. 현재 탭에서는 계속 풀 수 있어요.</p>
+    <noscript><p>문제를 풀려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+
+  <script type="application/json" id="question-data">
+[
+  {
+    "id": "7-choice-1",
+    "lesson": 7,
+    "kind": "choice",
+    "prompt": "我胃□疼。",
+    "meaning": "나는 위가 좀 아프다.",
+    "answers": [
+      "有点儿"
+    ],
+    "explanation": "불편한 상태가 ‘좀’ 그렇다고 할 때는 有点儿을 형용사 疼 앞에 둡니다.",
+    "options": [
+      "一点儿",
+      "不用",
+      "有点儿",
+      "好好儿"
+    ]
+  },
+  {
+    "id": "7-choice-2",
+    "lesson": 7,
+    "kind": "choice",
+    "prompt": "吃□药就行。",
+    "meaning": "약을 좀 먹으면 된다.",
+    "answers": [
+      "一点儿"
+    ],
+    "explanation": "약의 양이 적다는 뜻이므로 一点儿을 명사 药 앞에 둡니다.",
+    "options": [
+      "好好儿",
+      "一点儿",
+      "厉害",
+      "有点儿"
+    ]
+  },
+  {
+    "id": "7-fix-1",
+    "lesson": 7,
+    "kind": "fix",
+    "prompt": "他唱歌很得好。",
+    "meaning": "그는 노래를 잘 부른다.",
+    "answers": [
+      "他唱歌唱得很好。",
+      "他唱得很好。",
+      "他歌唱得很好。",
+      "他唱歌唱得好。",
+      "他唱得好。",
+      "他歌唱得好。"
+    ],
+    "explanation": "목적어 歌를 쓰면 唱歌唱得很好처럼 동사를 반복할 수 있습니다. 很은 得 뒤에 옵니다."
+  },
+  {
+    "id": "7-fix-2",
+    "lesson": 7,
+    "kind": "fix",
+    "prompt": "你要很好好儿休息。",
+    "meaning": "당신은 푹 쉬어야 한다.",
+    "answers": [
+      "你要好好儿休息。",
+      "你要好好休息。"
+    ],
+    "explanation": "好好儿는 동사 休息 앞에서 어떻게 쉬는지 나타냅니다. 중첩형 앞의 很을 뺍니다."
+  },
+  {
+    "id": "7-blank-1",
+    "lesson": 7,
+    "kind": "blank",
+    "prompt": "他头疼□厉害。",
+    "meaning": "그는 머리가 심하게 아프다.",
+    "answers": [
+      "得"
+    ],
+    "explanation": "疼과 아픈 정도를 나타내는 厉害를 得로 잇습니다.",
+    "note": "한 글자를 쓰세요."
+  },
+  {
+    "id": "7-blank-2",
+    "lesson": 7,
+    "kind": "blank",
+    "prompt": "你□去医院，吃一点儿药就行。",
+    "meaning": "병원에 갈 필요는 없어. 약을 좀 먹으면 돼.",
+    "answers": [
+      "不用",
+      "不必",
+      "不需要",
+      "用不着"
+    ],
+    "explanation": "不用 뒤에 동사구 去医院을 두면 ‘병원에 갈 필요가 없다’라는 뜻입니다.",
+    "note": ""
+  },
+  {
+    "id": "7-write-1",
+    "lesson": 7,
+    "kind": "write",
+    "prompt": "나는 눈이 좀 아프다.",
+    "meaning": "",
+    "answers": [
+      "我眼睛有点儿疼。",
+      "我的眼睛有点儿疼。",
+      "我眼睛有点疼。",
+      "我的眼睛有点疼。"
+    ],
+    "explanation": "有点儿은 불편한 상태를 나타내는 疼 앞에 놓습니다.",
+    "cue": "有点儿",
+    "pinyin": "Wǒ yǎnjing yǒudiǎnr téng.",
+    "exercise": 1,
+    "page": 105,
+    "answerPage": 185
+  },
+  {
+    "id": "7-write-2",
+    "lesson": 7,
+    "kind": "write",
+    "prompt": "그는 (옷을) 잘 입는다.",
+    "meaning": "",
+    "answers": [
+      "他穿得很漂亮。",
+      "他衣服穿得很漂亮。",
+      "他穿衣服穿得很漂亮。",
+      "他穿得很好看。",
+      "他穿衣服穿得很好看。"
+    ],
+    "explanation": "穿 뒤에 得를 쓰고 옷을 입는 모습이 어떤지 很漂亮로 설명합니다.",
+    "cue": "得",
+    "pinyin": "Tā chuān de hěn piàoliang.",
+    "exercise": 2,
+    "page": 105,
+    "answerPage": 185
+  },
+  {
+    "id": "7-write-3",
+    "lesson": 7,
+    "kind": "write",
+    "prompt": "당신은 TV 보지 말고, 잘 쉬어야 한다.",
+    "meaning": "",
+    "answers": [
+      "你不要看电视，好好儿休息。",
+      "你别看电视，好好儿休息。",
+      "你不要看电视，要好好儿休息。",
+      "你不要看电视，好好休息。",
+      "你别看电视，要好好儿休息。",
+      "你不要看电视，要好好休息。"
+    ],
+    "explanation": "不要看电视로 금지하고, 好好儿休息로 푹 쉬라고 말합니다.",
+    "cue": "好好儿",
+    "pinyin": "Nǐ bú yào kàn diànshì, hǎohāor xiūxi.",
+    "exercise": 3,
+    "page": 105,
+    "answerPage": 185
+  },
+  {
+    "id": "8-choice-1",
+    "lesson": 8,
+    "kind": "choice",
+    "prompt": "飞机□火车快。",
+    "meaning": "비행기가 기차보다 빠르다.",
+    "answers": [
+      "比"
+    ],
+    "explanation": "비교 대상 火车를 比 뒤에 놓고, 비교의 기준인 快를 문장 끝에 둡니다.",
+    "options": [
+      "着",
+      "把",
+      "得",
+      "比"
+    ]
+  },
+  {
+    "id": "8-choice-2",
+    "lesson": 8,
+    "kind": "choice",
+    "prompt": "他们一边看比赛，一边喊□。",
+    "meaning": "그들은 경기를 보면서 ‘파이팅’을 외친다.",
+    "answers": [
+      "加油"
+    ],
+    "explanation": "喊加油는 ‘파이팅을 외치다’입니다. 一边을 두 동작 앞에 각각 쓰면 동시 진행을 나타냅니다.",
+    "options": [
+      "加油",
+      "压力",
+      "瑜伽",
+      "健身房"
+    ]
+  },
+  {
+    "id": "8-fix-1",
+    "lesson": 8,
+    "kind": "fix",
+    "prompt": "汉语比英语很难。",
+    "meaning": "중국어가 영어보다 어렵다.",
+    "answers": [
+      "汉语比英语难。",
+      "汉语比英语更难。",
+      "汉语比英语还难。",
+      "中文比英语难。",
+      "中文比英语更难。"
+    ],
+    "explanation": "比 비교문에서 비교 결과인 难 앞의 很을 뺍니다. 더 어렵다고 강조할 때는 更을 쓸 수 있습니다."
+  },
+  {
+    "id": "8-fix-2",
+    "lesson": 8,
+    "kind": "fix",
+    "prompt": "我见过一次他。",
+    "meaning": "나는 그를 한 번 만난 적이 있다.",
+    "answers": [
+      "我见过他一次。",
+      "我见过他一回。"
+    ],
+    "explanation": "목적어가 인칭대명사일 때는 我见过他一次처럼 他를 횟수 표현 一次 앞에 둡니다."
+  },
+  {
+    "id": "8-blank-1",
+    "lesson": 8,
+    "kind": "blank",
+    "prompt": "英语□汉语难。",
+    "meaning": "영어는 중국어만큼 어렵지 않다.",
+    "answers": [
+      "没有",
+      "没",
+      "不如"
+    ],
+    "explanation": "A 没有 B + 형용사는 ‘A가 B만큼 ~하지 않다’라는 뜻입니다.",
+    "note": ""
+  },
+  {
+    "id": "8-blank-2",
+    "lesson": 8,
+    "kind": "blank",
+    "prompt": "我把这本书从头到尾看了一□。",
+    "meaning": "나는 이 책을 처음부터 끝까지 한 번 읽었다.",
+    "answers": [
+      "遍"
+    ],
+    "explanation": "遍은 동작을 처음부터 끝까지 마친 횟수를 셉니다.",
+    "note": "처음부터 끝까지 한 차례 마쳤음을 나타내는 동량사를 쓰세요."
+  },
+  {
+    "id": "8-write-1",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "나는 일주일에 한 번 축구를 한다.",
+    "meaning": "",
+    "answers": [
+      "我一个星期踢一次足球。",
+      "我每个星期踢一次足球。",
+      "我每周踢一次足球。",
+      "我一周踢一次足球。",
+      "我一个礼拜踢一次足球。"
+    ],
+    "explanation": "기간을 나타내는 一个星期은 동사 앞에, 횟수를 나타내는 一次는 踢 뒤에 놓습니다.",
+    "cue": "次",
+    "pinyin": "Wǒ yí ge xīngqī tī yí cì zúqiú.",
+    "exercise": 1,
+    "page": 117,
+    "answerPage": 186
+  },
+  {
+    "id": "8-write-2",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "이것은 저것보다 더 싸다.",
+    "meaning": "",
+    "answers": [
+      "这个比那个更便宜。",
+      "这个比那个便宜。",
+      "这个比那个还便宜。"
+    ],
+    "explanation": "A 比 B 뒤에 비교 결과 更便宜를 놓습니다. 更을 빼도 비교의 뜻은 유지됩니다.",
+    "cue": "比",
+    "pinyin": "Zhège bǐ nàge gèng piányi.",
+    "exercise": 2,
+    "page": 117,
+    "answerPage": 186
+  },
+  {
+    "id": "8-write-3",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "나는 오늘 친구와 놀이공원에 갔는데, 아주 즐거웠다.",
+    "meaning": "",
+    "answers": [
+      "我今天跟朋友去游乐场了，开心极了。",
+      "今天我跟朋友去游乐场了，开心极了。",
+      "我今天和朋友去游乐场了，开心极了。",
+      "我今天跟朋友去了游乐场，开心极了。",
+      "我今天和朋友去了游乐场，开心极了。",
+      "我今天跟朋友去游乐场了，高兴极了。"
+    ],
+    "explanation": "跟朋友는 함께 간 사람을 나타냅니다. ‘아주 즐거웠다’는 开心极了로 표현합니다.",
+    "cue": "极了",
+    "pinyin": "Wǒ jīntiān gēn péngyou qù yóulèchǎng le, kāixīn jí le.",
+    "exercise": 3,
+    "page": 117,
+    "answerPage": 186
+  },
+  {
+    "id": "9-choice-1",
+    "lesson": 9,
+    "kind": "choice",
+    "prompt": "我们是□来的，不是坐地铁来的。",
+    "meaning": "우리는 택시를 타고 왔어요. 지하철을 타고 온 게 아니에요.",
+    "answers": [
+      "打车"
+    ],
+    "explanation": "是…的 사이의 打车가 이미 일어난 동작의 이동 수단을 나타냅니다.",
+    "options": [
+      "半天",
+      "不过",
+      "担心",
+      "打车"
+    ]
+  },
+  {
+    "id": "9-choice-2",
+    "lesson": 9,
+    "kind": "choice",
+    "prompt": "□担心，我陪你去。",
+    "meaning": "걱정하지 마세요. 제가 같이 갈게요.",
+    "answers": [
+      "别"
+    ],
+    "explanation": "别을 동사 担心 앞에 두면 걱정하지 말라는 뜻이 됩니다.",
+    "options": [
+      "别",
+      "在",
+      "最",
+      "被"
+    ]
+  },
+  {
+    "id": "9-fix-1",
+    "lesson": 9,
+    "kind": "fix",
+    "prompt": "我们是坐飞机的来。",
+    "meaning": "우리는 비행기를 타고 왔다.",
+    "answers": [
+      "我们是坐飞机来的。",
+      "我们坐飞机来的。",
+      "我们是乘飞机来的。"
+    ],
+    "explanation": "이동 방식인 坐飞机를 来 앞에 두고 的는 来 뒤에 놓습니다."
+  },
+  {
+    "id": "9-fix-2",
+    "lesson": 9,
+    "kind": "fix",
+    "prompt": "他们站聊天着。",
+    "meaning": "그들은 서서 이야기하고 있다.",
+    "answers": [
+      "他们站着聊天。",
+      "他们站着聊天呢。",
+      "他们在站着聊天呢。",
+      "他们正在站着聊天。",
+      "他们正站着聊天。"
+    ],
+    "explanation": "서는 자세를 유지하며 이야기하므로 着를 站 바로 뒤에 둡니다."
+  },
+  {
+    "id": "9-blank-1",
+    "lesson": 9,
+    "kind": "blank",
+    "prompt": "门口站□两个人。",
+    "meaning": "입구에 두 사람이 서 있다.",
+    "answers": [
+      "着"
+    ],
+    "explanation": "站着는 서 있는 상태가 계속되는 것을 나타냅니다.",
+    "note": "상태의 지속을 나타내는 조사 한 글자를 쓰세요."
+  },
+  {
+    "id": "9-blank-2",
+    "lesson": 9,
+    "kind": "blank",
+    "prompt": "这是谁买□？",
+    "meaning": "이건 누가 샀어요?",
+    "answers": [
+      "的"
+    ],
+    "explanation": "여기서는 是…的 문형으로 이미 물건을 산 사람을 묻습니다.",
+    "note": "한 글자를 쓰세요."
+  },
+  {
+    "id": "9-write-1",
+    "lesson": 9,
+    "kind": "write",
+    "prompt": "그는 누워서 텔레비전을 보고 있다.",
+    "meaning": "",
+    "answers": [
+      "他躺着看电视。",
+      "他躺着看电视呢。",
+      "他正躺着看电视。",
+      "他正在躺着看电视。",
+      "他正在躺着看电视呢。",
+      "他在躺着看电视。"
+    ],
+    "explanation": "躺着는 텔레비전을 보는 동안 누운 자세를 유지한다는 뜻입니다.",
+    "cue": "着",
+    "pinyin": "Tā tǎngzhe kàn diànshì.",
+    "exercise": 1,
+    "page": 129,
+    "answerPage": 187
+  },
+  {
+    "id": "9-write-2",
+    "lesson": 9,
+    "kind": "write",
+    "prompt": "나는 아들을 데리고 영화관에 갔다.",
+    "meaning": "",
+    "answers": [
+      "我带儿子去电影院了。",
+      "我带儿子去了电影院。",
+      "我带着儿子去电影院了。",
+      "我带着儿子去了电影院。",
+      "我带我的儿子去电影院了。"
+    ],
+    "explanation": "带 뒤에 데리고 가는 사람 儿子를 놓고, 이어서 목적지인 电影院를 말합니다.",
+    "cue": "带",
+    "pinyin": "Wǒ dài érzi qù diànyǐngyuàn le.",
+    "exercise": 2,
+    "page": 129,
+    "answerPage": 187
+  },
+  {
+    "id": "9-write-3",
+    "lesson": 9,
+    "kind": "write",
+    "prompt": "이것은 백화점에서 샀다.",
+    "meaning": "",
+    "answers": [
+      "这是在百货商店买的。",
+      "这是在百货公司买的。",
+      "这个是在百货商店买的。",
+      "这件东西是在百货商店买的。",
+      "这东西是在百货商店买的。"
+    ],
+    "explanation": "是…的 사이에서 在百货商店으로 이미 구입한 물건의 구매 장소를 강조합니다.",
+    "cue": "是…的",
+    "pinyin": "Zhè shì zài bǎihuò shāngdiàn mǎi de.",
+    "exercise": 3,
+    "page": 129,
+    "answerPage": 187
+  },
+  {
+    "id": "10-choice-1",
+    "lesson": 10,
+    "kind": "choice",
+    "prompt": "没带伞，他□在便利店等雨停。",
+    "meaning": "우산을 가져오지 않아서 그는 어쩔 수 없이 편의점에서 비가 그치기를 기다린다.",
+    "answers": [
+      "只好"
+    ],
+    "explanation": "다른 선택지가 없다는 뜻의 只好를 동사구 앞에 놓습니다.",
+    "options": [
+      "越来越",
+      "而且",
+      "只好",
+      "该怎么"
+    ]
+  },
+  {
+    "id": "10-choice-2",
+    "lesson": 10,
+    "kind": "choice",
+    "prompt": "我□开空调，你坐吧。",
+    "meaning": "에어컨은 제가 켤게요. 앉으세요.",
+    "answers": [
+      "来"
+    ],
+    "explanation": "我来 + 동사는 그 일을 자신이 맡아서 하겠다는 뜻입니다.",
+    "options": [
+      "怕",
+      "来",
+      "停",
+      "而且"
+    ]
+  },
+  {
+    "id": "10-fix-1",
+    "lesson": 10,
+    "kind": "fix",
+    "prompt": "这几年，春天短越来越了。",
+    "meaning": "요 몇 년 봄이 점점 짧아지고 있다.",
+    "answers": [
+      "这几年春天越来越短了。",
+      "这几年春天越来越短。"
+    ],
+    "explanation": "정도의 변화를 나타내는 越来越를 형용사 短 앞에 둡니다."
+  },
+  {
+    "id": "10-fix-2",
+    "lesson": 10,
+    "kind": "fix",
+    "prompt": "我不知道该怎么这道菜做。",
+    "meaning": "이 요리를 어떻게 만들어야 할지 모르겠다.",
+    "answers": [
+      "我不知道这道菜该怎么做。",
+      "我不知道该怎么做这道菜。",
+      "我不知道这道菜应该怎么做。",
+      "我不知道应该怎么做这道菜。"
+    ],
+    "explanation": "怎么 바로 뒤에 동사 做를 둡니다. 这道菜는 의문구의 화제로 앞쪽에 두거나 做 뒤에 둘 수 있습니다."
+  },
+  {
+    "id": "10-blank-1",
+    "lesson": 10,
+    "kind": "blank",
+    "prompt": "今天比昨天热，明天还会更热。天气□热了。",
+    "meaning": "오늘은 어제보다 덥고 내일은 더 더울 것이다. 날씨가 점점 더워지고 있다.",
+    "answers": [
+      "越来越",
+      "一天比一天",
+      "一天比一天更",
+      "一天比一天还",
+      "一天天",
+      "渐渐"
+    ],
+    "explanation": "시간이 지나며 정도가 강해지는 것을 越来越로 표현할 수 있습니다.",
+    "note": ""
+  },
+  {
+    "id": "10-blank-2",
+    "lesson": 10,
+    "kind": "blank",
+    "prompt": "今年夏天□怎么过？",
+    "meaning": "올해 여름을 어떻게 보내야 할까?",
+    "answers": [
+      "该",
+      "应该",
+      "要"
+    ],
+    "explanation": "该怎么 + 동사는 ‘어떻게 ~해야 할까’라는 뜻입니다.",
+    "note": ""
+  },
+  {
+    "id": "10-write-1",
+    "lesson": 10,
+    "kind": "write",
+    "prompt": "중국어가 점점 더 재미있다.",
+    "meaning": "",
+    "answers": [
+      "汉语越来越有意思。",
+      "汉语越来越有意思了。",
+      "中文越来越有意思。",
+      "中文越来越有意思了。",
+      "汉语越来越有趣了。",
+      "汉语越来越有趣。"
+    ],
+    "explanation": "越来越가 有意思 앞에서 재미의 정도가 점점 커진다는 뜻을 더합니다.",
+    "cue": "越来越",
+    "pinyin": "Hànyǔ yuè lái yuè yǒu yìsi.",
+    "exercise": 1,
+    "page": 141,
+    "answerPage": 188
+  },
+  {
+    "id": "10-write-2",
+    "lesson": 10,
+    "kind": "write",
+    "prompt": "내가 집에 도착했을 때, 비가 갑자기 그쳤다.",
+    "meaning": "",
+    "answers": [
+      "我到家的时候，雨突然停了。",
+      "我到家时，雨突然停了。",
+      "我到家的时候，雨突然停下来了。",
+      "我到家时，雨突然停下来了。"
+    ],
+    "explanation": "我到家的时候로 시점을 나타내고, 突然을 술어 停 앞에 놓습니다.",
+    "cue": "突然",
+    "pinyin": "Wǒ dào jiā de shíhou, yǔ tūrán tíng le.",
+    "exercise": 2,
+    "page": 141,
+    "answerPage": 188
+  },
+  {
+    "id": "10-write-3",
+    "lesson": 10,
+    "kind": "write",
+    "prompt": "당신은 매일 운동해야 한다.",
+    "meaning": "",
+    "answers": [
+      "你该每天运动。",
+      "你每天该运动。",
+      "你应该每天运动。",
+      "你每天应该运动。",
+      "你该天天运动。"
+    ],
+    "explanation": "조동사 该가 매일 운동해야 한다는 필요성을 나타냅니다.",
+    "cue": "该",
+    "pinyin": "Nǐ gāi měitiān yùndòng.",
+    "exercise": 3,
+    "page": 141,
+    "answerPage": 188
+  },
+  {
+    "id": "11-choice-1",
+    "lesson": 11,
+    "kind": "choice",
+    "prompt": "那里有很多特色□，我们进去逛逛吧。",
+    "meaning": "거기에는 특색 있는 작은 가게가 많으니 들어가서 구경해 보자.",
+    "answers": [
+      "小店"
+    ],
+    "explanation": "特色小店은 ‘특색 있는 작은 가게’입니다. 逛逛은 ‘좀 둘러보다’라는 뜻입니다.",
+    "options": [
+      "礼物",
+      "暑假",
+      "小店",
+      "风景"
+    ]
+  },
+  {
+    "id": "11-choice-2",
+    "lesson": 11,
+    "kind": "choice",
+    "prompt": "我□骑自行车，可是不会开车。",
+    "meaning": "나는 자전거는 탈 줄 알지만 운전은 할 줄 모른다.",
+    "answers": [
+      "会"
+    ],
+    "explanation": "배워서 익힌 기술에는 会를 쓰고, ‘할 줄 모른다’는 不会라고 합니다.",
+    "options": [
+      "会",
+      "让",
+      "给",
+      "从"
+    ]
+  },
+  {
+    "id": "11-fix-1",
+    "lesson": 11,
+    "kind": "fix",
+    "prompt": "老师让了我们写作业。",
+    "meaning": "선생님은 우리에게 숙제를 하라고 하셨다.",
+    "answers": [
+      "老师让我们写作业。",
+      "老师让我们做作业。",
+      "老师叫我们写作业。",
+      "老师叫我们做作业。"
+    ],
+    "explanation": "让의 바로 뒤에 了를 붙이지 않습니다. 让 뒤에 지시를 받는 사람 我们과 행동 写作业를 차례로 둡니다."
+  },
+  {
+    "id": "11-fix-2",
+    "lesson": 11,
+    "kind": "fix",
+    "prompt": "明年我去打算美国学习。",
+    "meaning": "내년에 나는 미국에 공부하러 갈 계획이다.",
+    "answers": [
+      "明年我打算去美国学习。",
+      "我明年打算去美国学习。",
+      "我打算明年去美国学习。",
+      "明年我打算去美国留学。",
+      "我打算明年去美国留学。"
+    ],
+    "explanation": "打算 뒤에 계획하는 행동인 去美国学习를 둡니다."
+  },
+  {
+    "id": "11-blank-1",
+    "lesson": 11,
+    "kind": "blank",
+    "prompt": "暑假快到了，你有什么□吗？",
+    "meaning": "여름 방학이 다가오는데, 무슨 계획이 있니?",
+    "answers": [
+      "打算",
+      "计划",
+      "安排"
+    ],
+    "explanation": "有什么打算에서 打算은 ‘계획’을 뜻하는 명사입니다.",
+    "note": ""
+  },
+  {
+    "id": "11-blank-2",
+    "lesson": 11,
+    "kind": "blank",
+    "prompt": "她一定会来□。",
+    "meaning": "그녀는 분명히 올 거예요.",
+    "answers": [
+      "的"
+    ],
+    "explanation": "会来 뒤의 문장 끝 的는 一定과 함께 말하는 사람의 확신을 드러냅니다.",
+    "note": "교재의 추측 문형에서 확신을 덧붙이는 종결 조사 한 글자를 쓰세요."
+  },
+  {
+    "id": "11-write-1",
+    "lesson": 11,
+    "kind": "write",
+    "prompt": "회사에서 나한테 베이징으로 출장 가라고 했어.",
+    "meaning": "",
+    "answers": [
+      "公司让我去北京出差。",
+      "公司让我到北京出差。"
+    ],
+    "explanation": "公司가 지시하는 쪽이고, 我가 지시를 받는 사람입니다. 去北京出差가 지시 내용입니다.",
+    "cue": "让",
+    "pinyin": "Gōngsī ràng wǒ qù Běijīng chūchāi.",
+    "exercise": 1,
+    "page": 153,
+    "answerPage": 189
+  },
+  {
+    "id": "11-write-2",
+    "lesson": 11,
+    "kind": "write",
+    "prompt": "주말에 나는 명동에 옷을 사러 갈 계획이야.",
+    "meaning": "",
+    "answers": [
+      "周末我打算去明洞买衣服。",
+      "我周末打算去明洞买衣服。",
+      "我打算周末去明洞买衣服。",
+      "这个周末我打算去明洞买衣服。"
+    ],
+    "explanation": "打算 뒤에 去明洞买衣服를 두어 어디에 왜 갈지 나타냅니다.",
+    "cue": "打算",
+    "pinyin": "Zhōumò wǒ dǎsuàn qù Míngdòng mǎi yīfu.",
+    "exercise": 2,
+    "page": 153,
+    "answerPage": 189
+  },
+  {
+    "id": "11-write-3",
+    "lesson": 11,
+    "kind": "write",
+    "prompt": "내 생각에 엄마는 분명히 만족할 것 같아.",
+    "meaning": "",
+    "answers": [
+      "我想妈妈一定会满意的。",
+      "我觉得妈妈一定会满意的。",
+      "我想妈妈一定会很满意的。",
+      "我觉得妈妈一定会很满意的。"
+    ],
+    "explanation": "我想으로 자신의 생각을 밝히고, 一定会…的로 확신을 나타냅니다.",
+    "cue": "会…的",
+    "pinyin": "Wǒ xiǎng māma yídìng huì mǎnyì de.",
+    "exercise": 3,
+    "page": 153,
+    "answerPage": 189
+  },
+  {
+    "id": "12-choice-1",
+    "lesson": 12,
+    "kind": "choice",
+    "prompt": "我们都很□离开这里。",
+    "meaning": "우리 모두 이곳을 떠나기가 무척 아쉽다.",
+    "answers": [
+      "舍不得"
+    ],
+    "explanation": "舍不得 뒤에 떠나는 행동인 离开这里를 둡니다.",
+    "options": [
+      "已经",
+      "舍不得",
+      "就要",
+      "帮助"
+    ]
+  },
+  {
+    "id": "12-choice-2",
+    "lesson": 12,
+    "kind": "choice",
+    "prompt": "谢谢你这几天对我的□。",
+    "meaning": "요 며칠 나를 챙겨 줘서 고마워.",
+    "answers": [
+      "照顾"
+    ],
+    "explanation": "对我的照顾는 ‘나를 돌봐 준 것’이라는 뜻입니다.",
+    "options": [
+      "国家",
+      "以后",
+      "忘记",
+      "照顾"
+    ]
+  },
+  {
+    "id": "12-fix-1",
+    "lesson": 12,
+    "kind": "fix",
+    "prompt": "姐姐六月就要了结婚。",
+    "meaning": "언니는 6월이면 곧 결혼한다.",
+    "answers": [
+      "姐姐六月就要结婚了。",
+      "姐姐六月要结婚了。",
+      "六月姐姐就要结婚了。"
+    ],
+    "explanation": "就要 뒤에 동사구 结婚을 두고 了를 문장 끝에 놓습니다."
+  },
+  {
+    "id": "12-fix-2",
+    "lesson": 12,
+    "kind": "fix",
+    "prompt": "他学汉语一年学了。",
+    "meaning": "그는 1년 동안 중국어를 배웠다.",
+    "answers": [
+      "他学汉语学了一年。",
+      "他学了一年汉语。",
+      "他学了一年的汉语。",
+      "他学中文学了一年。",
+      "他学了一年中文。"
+    ],
+    "explanation": "동사를 반복하는 형식에서는 学汉语学了一年처럼 두 번째 学 뒤에 기간을 둡니다. 学了一年汉语도 가능합니다."
+  },
+  {
+    "id": "12-blank-1",
+    "lesson": 12,
+    "kind": "blank",
+    "prompt": "她回国五□月了。",
+    "meaning": "그녀는 귀국한 지 5개월이 됐다.",
+    "answers": [
+      "个"
+    ],
+    "explanation": "월 단위 기간은 五个月처럼 수사와 月 사이에 个를 둡니다.",
+    "note": "한 글자를 쓰세요."
+  },
+  {
+    "id": "12-blank-2",
+    "lesson": 12,
+    "kind": "blank",
+    "prompt": "小婷在韩国□了很多朋友。",
+    "meaning": "샤오팅은 한국에서 친구를 많이 사귀었다.",
+    "answers": [
+      "交"
+    ],
+    "explanation": "‘친구를 사귀다’는 중국어로 交朋友라고 합니다.",
+    "note": "한 글자를 쓰세요."
+  },
+  {
+    "id": "12-write-1",
+    "lesson": 12,
+    "kind": "write",
+    "prompt": "그녀는 다음 달이면 졸업할 것이다.",
+    "meaning": "",
+    "answers": [
+      "她下个月就要毕业了。",
+      "下个月她就要毕业了。",
+      "她下月就要毕业了。",
+      "下月她就要毕业了。"
+    ],
+    "explanation": "구체적인 시점 下个月 뒤에 就要毕业를 놓고 了로 끝맺습니다.",
+    "cue": "就要…了",
+    "pinyin": "Tā xià ge yuè jiùyào bìyè le.",
+    "exercise": 1,
+    "page": 165,
+    "answerPage": 190
+  },
+  {
+    "id": "12-write-2",
+    "lesson": 12,
+    "kind": "write",
+    "prompt": "엄마는 아들이 유학 가는 것을 아쉬워한다.",
+    "meaning": "",
+    "answers": [
+      "妈妈舍不得儿子去留学。",
+      "妈妈舍不得儿子出国留学。",
+      "妈妈舍不得儿子去国外留学。"
+    ],
+    "explanation": "妈妈가 아쉬워하는 일은 ‘아들이 유학을 가는 것’입니다. 중국어 어순은 妈妈 + 舍不得 + 儿子去留学입니다.",
+    "cue": "舍不得",
+    "pinyin": "Māma shěbude érzi qù liúxué.",
+    "exercise": 2,
+    "page": 165,
+    "answerPage": 190
+  },
+  {
+    "id": "12-write-3",
+    "lesson": 12,
+    "kind": "write",
+    "prompt": "나는 베이징에 온 지 이미 4년이 됐다.",
+    "meaning": "",
+    "answers": [
+      "我来北京已经四年了。",
+      "我已经来北京四年了。",
+      "我来北京已经有四年了。",
+      "我已经来北京有四年了。"
+    ],
+    "explanation": "来北京 뒤에 기간 四年을 놓고, 이미 그만큼 지났음을 已经과 문장 끝 了로 나타냅니다.",
+    "cue": "已经",
+    "pinyin": "Wǒ lái Běijīng yǐjīng sì nián le.",
+    "exercise": 3,
+    "page": 165,
+    "answerPage": 190
+  }
+]
+  </script>
+  <script>
+    "use strict";
+
+    const questions = JSON.parse(document.getElementById("question-data").textContent);
+    const byId = new Map(questions.map((question, index) => [question.id, { ...question, number: index + 1 }]));
+    const bank = Array.from(byId.values());
+    const keys = {
+      choice: ["보기형 빈칸", "보기에서 빈칸에 들어갈 표현을 고르세요."],
+      fix: ["문법 고치기", "한국어 뜻에 맞게 문법을 고쳐 문장 전체를 쓰세요."],
+      blank: ["빈칸 직접 쓰기", "빈칸에 들어갈 표현만 중국어로 쓰세요."],
+      write: ["중문 작문", "한국어 문장을 중국어로 옮기세요."]
+    };
+    const resultLabels = {
+      correct: "정답", selfCorrect: "정답 · 직접 판정", wrong: "오답",
+      compare: "답안 비교", seen: "정답 확인", draft: "작성 중"
+    };
+    const reviewStatuses = new Set(["wrong", "compare", "seen"]);
+    const storageKey = "chinese-conversation-step-2-practice-7-12-v1";
+    const $ = (id) => document.getElementById(id);
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        const records = {};
+        for (const question of bank) {
+          const record = saved.records?.[question.id];
+          if (record && typeof record.value === "string" && Object.hasOwn(resultLabels, record.status)) {
+            records[question.id] = { value: record.value, status: record.status, manual: record.manual === true };
+          }
+        }
+        return {
+          type: Object.hasOwn(keys, saved.type) ? saved.type : "all",
+          lesson: ["7", "8", "9", "10", "11", "12"].includes(saved.lesson) ? saved.lesson : "all",
+          currentId: byId.has(saved.currentId) ? saved.currentId : bank[0].id,
+          round: restoreRound(saved.round), records
+        };
+      } catch {
+        return { type: "all", lesson: "all", currentId: bank[0].id, round: null, records: {} };
+      }
+    }
+
+    // Keep previous results until the learner submits a new answer.
+    function restoreRound(round) {
+      if (!round || !["review", "repeat"].includes(round.mode) || !Array.isArray(round.ids)) return null;
+      const ids = bank.filter(q => round.ids.includes(q.id)).map(q => q.id);
+      if (!ids.length) return null;
+      const pending = {};
+      for (const id of ids) {
+        if (typeof round.pending?.[id] === "string") pending[id] = round.pending[id];
+      }
+      return { mode: round.mode, ids, pending };
+    }
+
+    const state = loadState();
+    let deck = [];
+    let isComposing = false;
+    let saveTimer;
+
+    function persist() {
+      clearTimeout(saveTimer);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        $("storage-note").hidden = false;
+      }
+    }
+
+    function normalize(value) {
+      return value.normalize("NFKC").replace(/[\s\u200b\u200e\u200f\ufeff，。！？、；：,.!?;:「」『』“”‘’"'、]/gu, "");
+    }
+
+    function current() {
+      return byId.get(state.currentId);
+    }
+
+    function savedRecord(question) {
+      return state.records[question.id] || { value: "", status: "" };
+    }
+
+    function getRecord(question) {
+      const value = state.round?.pending[question.id];
+      if (value === undefined) return savedRecord(question);
+      return { value, status: value ? "draft" : "" };
+    }
+
+    function filterBank() {
+      return bank.filter((item) => (state.type === "all" || item.kind === state.type)
+        && (state.lesson === "all" || String(item.lesson) === state.lesson));
+    }
+
+    function checkedCount(list, read = getRecord) {
+      return list.filter((item) => {
+        const status = read(item).status;
+        return status && status !== "draft";
+      }).length;
+    }
+
+    function updateStats() {
+      const scope = filterBank();
+      const checked = checkedCount(bank, savedRecord);
+      const scopeChecked = checkedCount(deck);
+      const correct = deck.filter((item) => ["correct", "selfCorrect"].includes(getRecord(item).status)).length;
+      const wrong = deck.filter((item) => getRecord(item).status === "wrong").length;
+      const due = scope.filter((item) => reviewStatuses.has(getRecord(item).status)).length;
+
+      $("global-count").textContent = checked + "/" + bank.length;
+      $("progress").max = bank.length;
+      $("progress").value = checked;
+      $("scope-count").textContent = scopeChecked + "/" + deck.length;
+      $("correct-count").textContent = correct;
+      $("wrong-count").textContent = wrong;
+      const round = state.round;
+      $("round-bar").hidden = !round;
+      $("round-title").textContent = (round?.mode === "review" ? "다시 볼 문제" : "다시 풀기") + " · " + scopeChecked + " / " + deck.length;
+      $("review-toggle").textContent = round ? "일반 목록으로" : "다시 볼 문제 " + due;
+      $("review-toggle").setAttribute("aria-pressed", String(Boolean(round)));
+      $("review-toggle").disabled = !round && due === 0;
+      $("repeat").hidden = Boolean(round) || !scopeChecked;
+      $("review-help").textContent = round
+        ? "새로 채점한 결과가 이전 기록을 대체해요. 목록으로 돌아가면 제출하지 않은 복습 답안은 사라져요."
+        : "오답, 답안을 비교 중인 문제, 정답만 본 문제를 모아 다시 풀 수 있어요.";
+      const ungraded = scopeChecked - correct - wrong;
+      $("scope-result").hidden = !deck.length || !scopeChecked;
+      $("scope-result").textContent = [
+        scopeChecked === deck.length ? "범위 확인 완료" : "",
+        ungraded ? "판정 대기·정답 열람 " + ungraded + "개" : "",
+        correct + wrong ? "채점한 " + (correct + wrong) + "문제 중 " + correct + "개 정답" : ""
+      ].filter(Boolean).join(" · ");
+    }
+
+    function renderNavigator() {
+      const grid = $("number-grid");
+      grid.replaceChildren();
+      for (const item of deck) {
+        const button = document.createElement("button");
+        const status = getRecord(item).status;
+        button.className = "number";
+        button.type = "button";
+        button.dataset.id = item.id;
+        button.dataset.status = status;
+        button.textContent = item.number;
+        button.setAttribute("aria-label", item.number + "번, " + item.lesson + "과, " + (resultLabels[status] || "미풀이"));
+        if (item.id === state.currentId) button.setAttribute("aria-current", "step");
+        grid.append(button);
+      }
+      updateStats();
+    }
+
+    function addParagraph(parent, value, className, lang) {
+      const paragraph = document.createElement("p");
+      if (className) paragraph.className = className;
+      if (lang) paragraph.lang = lang;
+      paragraph.textContent = value;
+      parent.append(paragraph);
+    }
+
+    function renderFeedback(question) {
+      const record = getRecord(question);
+      const feedback = $("feedback");
+      const copy = $("feedback-copy");
+      const hasFeedback = Boolean(record.status && record.status !== "draft");
+      feedback.hidden = !hasFeedback;
+      copy.replaceChildren();
+      $("self-grade").hidden = record.status !== "compare" && !record.manual;
+      if (!hasFeedback) return;
+
+      feedback.dataset.result = record.status;
+      const title = document.createElement("h3");
+      title.textContent = record.status === "compare" ? "모범답안과 비교해 보세요" : resultLabels[record.status];
+      copy.append(title);
+      const model = question.answers[0];
+      const complete = question.prompt.includes("□") ? question.prompt.replace("□", model) : model;
+      if (question.kind === "write") addParagraph(copy, "교재 정답 · " + question.cue, "model-label");
+      if (question.kind === "fix") addParagraph(copy, "수정 예시", "model-label");
+      const answer = document.createElement("div");
+      answer.className = "answer";
+      answer.lang = "zh-Hans";
+      answer.textContent = complete;
+      copy.append(answer);
+      if (question.pinyin) addParagraph(copy, question.pinyin, "pinyin", "zh-Latn-pinyin");
+      addParagraph(copy, question.explanation);
+      if (record.status === "compare") {
+        addParagraph(copy, question.cue
+          ? "뜻과 문법을 확인하고 지정 표현을 사용했는지 살펴보세요."
+          : "뜻과 문법을 확인한 뒤 직접 판정하세요.");
+      }
+    }
+
+    function renderPrompt(question) {
+      const prompt = $("prompt");
+      prompt.lang = question.kind === "write" ? "ko" : "zh-Hans";
+      const [before, after] = question.prompt.split("□");
+      prompt.textContent = before;
+      if (after !== undefined) {
+        const slot = document.createElement("span");
+        slot.className = "slot";
+        slot.textContent = "　";
+        slot.setAttribute("aria-label", "빈칸");
+        slot.setAttribute("role", "img");
+        prompt.append(slot, after);
+      }
+    }
+
+    function renderQuestion(focus = false) {
+      const question = current();
+      $("question").hidden = !question;
+      $("empty-title").textContent = state.round?.mode === "repeat" ? "다시 풀기로 선택한 범위에 해당하는 문제가 없어요." : "이 범위에 다시 볼 문제가 없어요.";
+      $("quiz-footer").hidden = !question;
+      $("empty").hidden = Boolean(question);
+      if (!question) {
+        if (focus) $("empty-title").focus();
+        return;
+      }
+
+      const index = deck.findIndex((item) => item.id === question.id);
+      const [label, instruction] = keys[question.kind];
+      const record = getRecord(question);
+      $("lesson-tag").textContent = question.lesson + "과";
+      $("question-type").textContent = label;
+      $("instruction").textContent = instruction;
+      $("source-line").textContent = question.exercise
+        ? "연습문제 4-" + question.exercise + " · p." + question.page + " / 정답 p." + question.answerPage
+        : "";
+      $("source-line").hidden = !question.exercise;
+      renderPrompt(question);
+      $("meaning").textContent = question.meaning;
+      $("meaning").hidden = !question.meaning;
+      $("note").textContent = question.note || "";
+      $("note").hidden = !question.note;
+      $("cue-line").hidden = !question.cue;
+      $("cue-value").textContent = question.cue || "";
+      $("cue-value").hidden = true;
+      $("cue-button").setAttribute("aria-expanded", "false");
+      $("cue-button").textContent = "지정 표현 보기";
+      $("input-message").textContent = "";
+      $("position").textContent = (index + 1) + " / " + deck.length;
+      $("previous").disabled = index <= 0;
+      $("next").disabled = index === deck.length - 1;
+      $("choice-field").hidden = !question.options;
+      $("text-field").hidden = Boolean(question.options);
+
+      const options = $("options");
+      options.replaceChildren();
+      if (question.options) {
+        for (const option of question.options) {
+          const choice = document.createElement("label");
+          const input = document.createElement("input");
+          const text = document.createElement("span");
+          choice.className = "option";
+          input.type = "radio";
+          input.name = "word-choice";
+          input.value = option;
+          input.checked = record.value === option;
+          text.lang = "zh-Hans";
+          text.textContent = option;
+          choice.append(input, text);
+          options.append(choice);
+        }
+      } else {
+        const input = $("answer-input");
+        input.value = record.value;
+        input.rows = question.kind === "blank" ? 1 : 2;
+        input.placeholder = question.kind === "blank" ? "빈칸에 들어갈 표현" : "중국어 문장 입력";
+        $("answer-label").textContent = question.kind === "blank" ? "빈칸 답안" : "중국어 답안";
+      }
+      renderFeedback(question);
+      if (focus) $("instruction").focus();
+    }
+
+    function setDeck({ focus = false } = {}) {
+      deck = filterBank().filter((item) => !state.round || state.round.ids.includes(item.id));
+      if (!deck.some((item) => item.id === state.currentId)) state.currentId = deck[0]?.id || "";
+      renderQuestion(focus);
+      renderNavigator();
+      persist();
+    }
+
+    function navigate(id) {
+      if (!byId.has(id)) return;
+      state.currentId = id;
+      renderQuestion(true);
+      renderNavigator();
+      persist();
+    }
+
+    function valueOf(question) {
+      if (question.options) return $("options").querySelector("input:checked")?.value || "";
+      return $("answer-input").value.trim();
+    }
+
+    function storeDraft() {
+      const question = current();
+      if (!question) return;
+      const old = getRecord(question);
+      const value = valueOf(question);
+      if (old.value === value) return;
+      if (state.round) state.round.pending[question.id] = value;
+      else if (value) state.records[question.id] = { value, status: "draft" };
+      else delete state.records[question.id];
+      $("input-message").textContent = "";
+      if (old.status && old.status !== "draft") {
+        renderFeedback(question);
+      }
+      if (old.status !== "draft" || !value) renderNavigator();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persist, 180);
+    }
+
+    function mark(question, value, status, manual = false) {
+      if (state.round) delete state.round.pending[question.id];
+      state.records[question.id] = { value, status, manual };
+      $("input-message").textContent = "";
+      renderFeedback(question);
+      renderNavigator();
+      persist();
+    }
+
+    $("answer-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (isComposing) return;
+      const question = current();
+      const value = valueOf(question);
+      const cleaned = normalize(value);
+      if (!cleaned) {
+        $("input-message").textContent = question.options ? "보기를 하나 선택하세요." : "중국어 답안을 입력하세요.";
+        if (question.options) $("options").querySelector("input").focus();
+        else $("answer-input").focus();
+        return;
+      }
+      const match = question.answers.some((answer) => normalize(answer) === cleaned);
+      const sentence = question.kind === "fix" || question.kind === "write";
+      mark(question, value, match ? "correct" : sentence ? "compare" : "wrong");
+    });
+
+    $("reveal").addEventListener("click", () => {
+      const question = current();
+      const record = getRecord(question);
+      if (record.status && record.status !== "draft") return;
+      mark(question, valueOf(question), "seen");
+    });
+
+    $("self-correct").addEventListener("click", () => mark(current(), valueOf(current()), "selfCorrect", true));
+    $("self-wrong").addEventListener("click", () => mark(current(), valueOf(current()), "wrong", true));
+    $("options").addEventListener("change", storeDraft);
+    $("answer-input").addEventListener("input", (event) => {
+      if (!event.isComposing && !isComposing) storeDraft();
+    });
+    $("answer-input").addEventListener("compositionstart", () => { isComposing = true; });
+    $("answer-input").addEventListener("compositionend", () => {
+      isComposing = false;
+      storeDraft();
+    });
+    $("answer-input").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing && !isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        $("answer-form").requestSubmit();
+      }
+    });
+
+    $("cue-button").addEventListener("click", () => {
+      const show = $("cue-value").hidden;
+      $("cue-value").hidden = !show;
+      $("cue-button").setAttribute("aria-expanded", String(show));
+      $("cue-button").textContent = show ? "지정 표현 숨기기" : "지정 표현 보기";
+    });
+
+    const typeButtons = Array.from(document.querySelectorAll("[data-type]"));
+    for (const button of typeButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.type === state.type));
+      button.addEventListener("click", () => {
+        state.type = button.dataset.type;
+        for (const candidate of typeButtons) candidate.setAttribute("aria-pressed", String(candidate === button));
+        setDeck();
+      });
+    }
+    $("lesson").value = state.lesson;
+    $("lesson").addEventListener("change", () => {
+      state.lesson = $("lesson").value;
+      setDeck();
+    });
+    $("number-grid").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-id]");
+      if (button) navigate(button.dataset.id);
+    });
+    $("previous").addEventListener("click", () => {
+      const index = deck.findIndex((item) => item.id === state.currentId);
+      if (index > 0) navigate(deck[index - 1].id);
+    });
+    $("next").addEventListener("click", () => {
+      const index = deck.findIndex((item) => item.id === state.currentId);
+      if (index >= 0 && index < deck.length - 1) navigate(deck[index + 1].id);
+    });
+    function beginRound(mode) {
+      const items = mode === "review"
+        ? bank.filter(q => reviewStatuses.has(savedRecord(q).status))
+        : filterBank();
+      const ids = items.map(q => q.id);
+      if (!ids.length) return;
+      state.round = { mode, ids, pending: Object.fromEntries(ids.map(id => [id, ""])) };
+      state.currentId = "";
+      setDeck({ focus: true });
+    }
+
+    function exitRound() {
+      state.round = null;
+      setDeck({ focus: true });
+    }
+
+    $("review-toggle").addEventListener("click", () => state.round ? exitRound() : beginRound("review"));
+    $("repeat").addEventListener("click", () => beginRound("repeat"));
+    $("back-to-all").addEventListener("click", exitRound);
+    $("exit-round").addEventListener("click", exitRound);
+    window.addEventListener("pagehide", persist);
+    setDeck();
+  </script>
+  <script id="study-data" type="application/json">[{"l":7,"topic":"나는 위가 좀 아파요","headline":"감기에 걸려 병원에 가다","grammar":[["有点儿","**有点儿 + 형용사**. ‘좀 ~하다’. 주로 불편하거나 만족스럽지 않은 상태에 쓴다.",[["我最近有点儿忙。","나는 요즘 좀 바쁘다."]]],["一点儿","**동사/형용사 + (一)点儿**, 또는 **(一)点儿 + 명사**. 적은 양이나 정도를 나타낸다.",[["我们吃了一点儿。","우리는 조금 먹었다."],["这个鸡蛋好吃一点儿。","이 계란이 좀 더 맛있다."]]],["정도보어 得","**동사/형용사 + 得 + 정도보어**. **不·很·非常** 등은 **得** 뒤에 둔다. 목적어가 있으면 **(동사) + 목적어 + 동사 + 得 + 보어**.",[["他说得很好。","그는 말을 잘한다."],["他唱得不好。","그는 노래를 잘 부르지 못한다."],["他(说)汉语说得好。","그는 중국어를 잘한다."]]],["형용사 중첩","1음절은 **AA**, 2음절은 **AABB**. 중첩형 앞에는 **很·太** 같은 정도부사를 붙이지 않는다. 일부는 **好好儿·慢慢儿**처럼 동사 앞에서 행동 방식을 나타낸다.",[["大大的眼睛","커다란 눈"],["高高兴兴","매우 기쁘다"],["慢慢儿吃","천천히 먹다."]]]],"tip":"p.98의 **得**는 **dé**(얻다), **de**(정도보어를 잇다), **děi**(~해야 한다)로 읽는다. **少喝点儿酒**는 ‘술을 좀 덜 마시다’, **多吃点儿水果**는 ‘과일을 좀 더 먹다’이다. p.100의 **告诉 + 대상 + 내용**은 ‘누구에게 무엇을 알려주다’이다.","words":[{"id":"7-new-1","l":7,"kind":"new","src":"p.97 · 회화","zh":"怎么了","py":"zěnme le","ko":"왜 그래? 무슨 일이야?"},{"id":"7-new-2","l":7,"kind":"new","src":"p.97 · 회화","zh":"胃","py":"wèi","ko":"위"},{"id":"7-new-3","l":7,"kind":"new","src":"p.97 · 회화","zh":"有点儿","py":"yǒudiǎnr","ko":"좀, 약간"},{"id":"7-new-4","l":7,"kind":"new","src":"p.97 · 회화","zh":"疼","py":"téng","ko":"아프다"},{"id":"7-new-5","l":7,"kind":"new","src":"p.97 · 회화","zh":"不用","py":"búyòng","ko":"~할 필요가 없다"},{"id":"7-new-6","l":7,"kind":"new","src":"p.97 · 회화","zh":"一点儿","py":"yìdiǎnr","ko":"약간, 조금"},{"id":"7-new-7","l":7,"kind":"new","src":"p.97 · 회화","zh":"药","py":"yào","ko":"약"},{"id":"7-new-8","l":7,"kind":"new","src":"p.97 · 회화","zh":"行","py":"xíng","ko":"괜찮다, 좋다"},{"id":"7-new-9","l":7,"kind":"new","src":"p.97 · 회화","zh":"药房","py":"yàofáng","ko":"약국"},{"id":"7-new-10","l":7,"kind":"new","src":"p.97 · 회화","zh":"药剂师","py":"yàojìshī","ko":"약사"},{"id":"7-new-11","l":7,"kind":"new","src":"p.97 · 회화","zh":"舒服","py":"shūfu","ko":"몸이나 마음이 편하다"},{"id":"7-new-12","l":7,"kind":"new","src":"p.97 · 회화","zh":"恶心","py":"ěxin","ko":"속이 메스껍다"},{"id":"7-new-13","l":7,"kind":"new","src":"p.97 · 회화","zh":"得","py":"de / děi","ko":"정도보어를 잇는 조사 / ~해야 한다"},{"id":"7-new-14","l":7,"kind":"new","src":"p.97 · 회화","zh":"厉害","py":"lìhai","ko":"심하다, 대단하다"},{"id":"7-new-15","l":7,"kind":"new","src":"p.97 · 본문","zh":"开始","py":"kāishǐ","ko":"시작하다"},{"id":"7-new-16","l":7,"kind":"new","src":"p.97 · 본문","zh":"咳嗽","py":"késou","ko":"기침하다"},{"id":"7-new-17","l":7,"kind":"new","src":"p.97 · 본문","zh":"发烧","py":"fāshāo","ko":"열이 나다"},{"id":"7-new-18","l":7,"kind":"new","src":"p.97 · 본문","zh":"好像","py":"hǎoxiàng","ko":"마치 ~와 같다, ~인 것 같다"},{"id":"7-new-19","l":7,"kind":"new","src":"p.97 · 본문","zh":"感冒","py":"gǎnmào","ko":"감기, 감기에 걸리다"},{"id":"7-new-20","l":7,"kind":"new","src":"p.97 · 본문","zh":"头","py":"tóu","ko":"머리"},{"id":"7-new-21","l":7,"kind":"new","src":"p.97 · 본문","zh":"告诉","py":"gàosu","ko":"알리다, 말하다"},{"id":"7-new-22","l":7,"kind":"new","src":"p.97 · 본문","zh":"打针","py":"dǎzhēn","ko":"주사를 맞다"},{"id":"7-new-23","l":7,"kind":"new","src":"p.97 · 본문","zh":"热水","py":"rèshuǐ","ko":"따뜻한 물, 뜨거운 물"},{"id":"7-new-24","l":7,"kind":"new","src":"p.97 · 본문","zh":"好好儿","py":"hǎohāor","ko":"잘, 충분히"},{"id":"7-extra-1","l":7,"kind":"extra","src":"p.97 · 단어 Plus","zh":"眼睛","py":"yǎnjing","ko":"눈"},{"id":"7-extra-2","l":7,"kind":"extra","src":"p.97 · 단어 Plus","zh":"鼻子","py":"bízi","ko":"코"},{"id":"7-extra-3","l":7,"kind":"extra","src":"p.97 · 단어 Plus","zh":"嘴","py":"zuǐ","ko":"입"},{"id":"7-extra-4","l":7,"kind":"extra","src":"p.97 · 단어 Plus","zh":"耳朵","py":"ěrduo","ko":"귀"},{"id":"7-extra-5","l":7,"kind":"extra","src":"p.99 · 문화","zh":"挂号","py":"guàhào","ko":"병원 접수"},{"id":"7-extra-6","l":7,"kind":"extra","src":"p.99 · 문화","zh":"注射室","py":"zhùshèshì","ko":"주사실"},{"id":"7-extra-7","l":7,"kind":"extra","src":"p.101 · New 단어","zh":"蔬菜","py":"shūcài","ko":"채소"},{"id":"7-extra-8","l":7,"kind":"extra","src":"p.101 · New 단어","zh":"睡","py":"shuì","ko":"자다"},{"id":"7-extra-9","l":7,"kind":"extra","src":"p.101 · New 단어","zh":"嗓子","py":"sǎngzi","ko":"목, 목구멍"},{"id":"7-extra-10","l":7,"kind":"extra","src":"p.103 · New 단어","zh":"鸡蛋","py":"jīdàn","ko":"계란"},{"id":"7-extra-11","l":7,"kind":"extra","src":"p.103 · New 단어","zh":"肚子","py":"dùzi","ko":"배, 복부"},{"id":"7-extra-12","l":7,"kind":"extra","src":"p.103 · New 단어","zh":"唱","py":"chàng","ko":"노래를 부르다"},{"id":"7-extra-13","l":7,"kind":"extra","src":"p.103 · New 단어","zh":"慢","py":"màn","ko":"느리다"}],"read":[["最近东建工作很忙，休息得不好。","Zuìjìn Dōngjiàn gōngzuò hěn máng, xiūxi de bù hǎo.","요즘 동건은 일이 바빠서 잘 쉬지 못했다."],["他从昨天开始咳嗽、发烧，好像感冒了。","Tā cóng zuótiān kāishǐ késou, fāshāo, hǎoxiàng gǎnmào le.","그는 어제부터 기침이 나고 열이 났다. 감기에 걸린 것 같았다."],["下班后，他头疼得厉害，就去了医院。","Xiàbān hòu, tā tóu téng de lìhai, jiù qùle yīyuàn.","퇴근 후 머리가 심하게 아파서 바로 병원에 갔다."],["医生告诉他，要打针吃药，多喝热水，好好儿休息。","Yīshēng gàosu tā, yào dǎzhēn chī yào, duō hē rèshuǐ, hǎohāor xiūxi.","의사는 주사를 맞고 약을 먹고, 따뜻한 물을 많이 마시고 푹 쉬라고 했다."]],"dialog":[["凯蒂","你怎么了？","너 왜 그래?"],["小婷","我胃有点儿疼。","나 위가 좀 아파."],["凯蒂","要不要去医院？","병원에 갈래?"],["小婷","不用，吃一点儿药就行。","괜찮아. 약을 좀 먹으면 돼."],["药剂师 · 약국에서","你哪儿不舒服？","어디가 불편하세요?"],["小婷","恶心，胃疼得厉害。","속이 메스껍고 위가 심하게 아파요."],["药剂师","这个药得吃两天。少喝点儿咖啡。","이 약을 이틀 먹어야 해요. 커피는 조금만 드세요."]],"patterns":[["아픈 곳 말하기","我胃有点儿疼。","Wǒ wèi yǒudiǎnr téng.","나는 위가 좀 아파요."],["↳ 머리","我头有点儿疼。","Wǒ tóu yǒudiǎnr téng.","나는 머리가 좀 아파요."],["↳ 목","我脖子有点儿疼。","Wǒ bózi yǒudiǎnr téng.","나는 목이 좀 아파요."],["심한 정도 말하기","他头疼得厉害。","Tā tóu téng de lìhai.","그는 머리가 심하게 아파요."],["↳ 복통","他肚子疼得厉害。","Tā dùzi téng de lìhai.","그는 배가 심하게 아파요."],["↳ 기침","他咳嗽得厉害。","Tā késou de lìhai.","그는 기침을 심하게 해요."],["잘해야 하는 행동","你要好好儿休息。","Nǐ yào hǎohāor xiūxi.","당신은 잘 쉬어야 해요."],["↳ 수면","你要好好儿睡觉。","Nǐ yào hǎohāor shuìjiào.","당신은 잘 자야 해요."],["↳ 식사","你要好好儿吃饭。","Nǐ yào hǎohāor chī fàn.","당신은 밥을 잘 먹어야 해요."]],"pages":{"grammar":"pp.102–103","read":"p.100","dialog":"p.98","patterns":"p.96"}},{"l":8,"topic":"일주일에 세 번 요가를 해요","headline":"야구 경기장에 가다","grammar":[["比 비교문","**A + 比 + B + 형용사**는 ‘A가 B보다 ~하다’. **更·还**로 정도를 더할 수 있다. **很·非常·太**는 이 비교 구조에서 형용사 앞에 넣지 않는다.",[["汉语比英语难。","중국어는 영어보다 어렵다."],["他比我还高。","그는 나보다 키가 더 크다."]]],["비교의 부정","**A + 没有 + B + 형용사**는 ‘A가 B만큼 ~하지 않다’.",[["英语没有汉语难。","영어는 중국어만큼 어렵지 않다."]]],["동량보어","**수사 + 동량사**로 횟수를 센다. **次**는 일반 횟수, **遍**은 처음부터 끝까지 마친 횟수, **趟**은 오가는 횟수이다.",[["我吃过一次中国菜。","중국 요리를 한 번 먹어 본 적이 있다."],["我看了一遍这本书。","이 책을 처음부터 끝까지 한 번 읽었다."],["上周我去过上海一趟。","지난주 상하이에 한 번 다녀왔다."]]],["동량보어와 목적어","일반 명사는 보어 뒤, 대명사는 보어 앞에 둔다. 인명과 지명은 교재의 예처럼 양쪽 위치가 가능하다.",[["他今天打了五次电话。","그는 오늘 전화 다섯 번을 했다."],["我见过他一次。","나는 그를 한 번 만난 적이 있다."],["我去过两次北京。 = 我去过北京两次。","나는 베이징에 두 번 가 본 적이 있다. 두 어순이 모두 가능하다."]]]],"tip":"p.112의 **명사 + 迷**는 ‘~ 팬’, **형용사 + 极了**는 ‘아주 ~하다’이다. 본문의 **一边 A，一边 B**는 두 동작을 동시에 한다는 뜻이다.","words":[{"id":"8-new-1","l":8,"kind":"new","src":"p.109 · 회화","zh":"比","py":"bǐ","ko":"~보다, ~에 비해"},{"id":"8-new-2","l":8,"kind":"new","src":"p.109 · 회화","zh":"以前","py":"yǐqián","ko":"이전, 예전"},{"id":"8-new-3","l":8,"kind":"new","src":"p.109 · 회화","zh":"瘦","py":"shòu","ko":"마르다"},{"id":"8-new-4","l":8,"kind":"new","src":"p.109 · 회화","zh":"练","py":"liàn","ko":"연습하다, 단련하다"},{"id":"8-new-5","l":8,"kind":"new","src":"p.109 · 회화","zh":"瑜伽","py":"yújiā","ko":"요가"},{"id":"8-new-6","l":8,"kind":"new","src":"p.109 · 회화","zh":"次","py":"cì","ko":"번, 차례"},{"id":"8-new-7","l":8,"kind":"new","src":"p.109 · 회화","zh":"跑步","py":"pǎobù","ko":"달리다"},{"id":"8-new-8","l":8,"kind":"new","src":"p.109 · 회화","zh":"健身房","py":"jiànshēnfáng","ko":"헬스클럽"},{"id":"8-new-9","l":8,"kind":"new","src":"p.109 · 본문","zh":"棒球","py":"bàngqiú","ko":"야구"},{"id":"8-new-10","l":8,"kind":"new","src":"p.109 · 본문","zh":"迷","py":"mí","ko":"애호가, 팬"},{"id":"8-new-11","l":8,"kind":"new","src":"p.109 · 본문","zh":"经常","py":"jīngcháng","ko":"자주"},{"id":"8-new-12","l":8,"kind":"new","src":"p.109 · 본문","zh":"棒球场","py":"bàngqiúchǎng","ko":"야구장"},{"id":"8-new-13","l":8,"kind":"new","src":"p.109 · 본문","zh":"比赛","py":"bǐsài","ko":"경기, 시합"},{"id":"8-new-14","l":8,"kind":"new","src":"p.109 · 본문","zh":"喊","py":"hǎn","ko":"외치다, 큰 소리로 부르다"},{"id":"8-new-15","l":8,"kind":"new","src":"p.109 · 본문","zh":"加油","py":"jiāyóu","ko":"힘을 내다, 파이팅"},{"id":"8-new-16","l":8,"kind":"new","src":"p.109 · 본문","zh":"极了","py":"jí le","ko":"극히, 매우"},{"id":"8-new-17","l":8,"kind":"new","src":"p.109 · 본문","zh":"压力","py":"yālì","ko":"스트레스, 압력"},{"id":"8-extra-1","l":8,"kind":"extra","src":"p.109 · 단어 Plus","zh":"羽毛球","py":"yǔmáoqiú","ko":"배드민턴"},{"id":"8-extra-2","l":8,"kind":"extra","src":"p.109 · 단어 Plus","zh":"乒乓球","py":"pīngpāngqiú","ko":"탁구"},{"id":"8-extra-3","l":8,"kind":"extra","src":"p.109 · 단어 Plus","zh":"网球","py":"wǎngqiú","ko":"테니스"},{"id":"8-extra-4","l":8,"kind":"extra","src":"p.109 · 단어 Plus","zh":"高尔夫球","py":"gāo'ěrfūqiú","ko":"골프"},{"id":"8-extra-5","l":8,"kind":"extra","src":"p.111 · 문화","zh":"太极拳","py":"tàijíquán","ko":"태극권"},{"id":"8-extra-6","l":8,"kind":"extra","src":"p.113 · New 단어","zh":"购物狂","py":"gòuwùkuáng","ko":"쇼핑 중독자"},{"id":"8-extra-7","l":8,"kind":"extra","src":"p.113 · New 단어","zh":"KTV","py":"KTV","ko":"노래방"},{"id":"8-extra-8","l":8,"kind":"extra","src":"p.113 · New 단어","zh":"烦恼","py":"fánnǎo","ko":"번뇌, 걱정"},{"id":"8-extra-9","l":8,"kind":"extra","src":"p.115 · New 단어","zh":"英语","py":"Yīngyǔ","ko":"영어"},{"id":"8-extra-10","l":8,"kind":"extra","src":"p.115 · New 단어","zh":"难","py":"nán","ko":"어렵다"},{"id":"8-extra-11","l":8,"kind":"extra","src":"p.115 · New 단어","zh":"老家","py":"lǎojiā","ko":"고향"},{"id":"8-extra-12","l":8,"kind":"extra","src":"p.117 · New 단어","zh":"消息","py":"xiāoxi","ko":"소식"}],"read":[["东建是个棒球迷。","Dōngjiàn shì ge bàngqiúmí.","동건은 야구 팬이다."],["他经常跟朋友一起去棒球场。","Tā jīngcháng gēn péngyou yìqǐ qù bàngqiúchǎng.","그는 자주 친구와 함께 야구장에 간다."],["他们一边看比赛，一边喊加油，开心极了。","Tāmen yìbiān kàn bǐsài, yìbiān hǎn jiāyóu, kāixīn jí le.","그들은 경기를 보면서 큰 소리로 응원하고, 무척 즐거워한다."],["一个月去几次棒球场，东建觉得工作压力都没有了。","Yí ge yuè qù jǐ cì bàngqiúchǎng, Dōngjiàn juéde gōngzuò yālì dōu méiyǒu le.","한 달에 몇 번 야구장에 가면 동건은 업무 스트레스가 다 사라지는 것처럼 느낀다."]],"dialog":[["小婷","你比以前瘦了。","너 예전보다 살이 빠졌네."],["多英","真的吗？我最近开始练瑜伽了。","정말? 나 요즘 요가를 시작했어."],["小婷","是吗？你一个星期练几次？","그래? 일주일에 몇 번 해?"],["多英","一个星期练三次瑜伽，还有跑步。","일주일에 세 번 요가를 하고, 달리기도 해."],["小婷","你在哪家健身房练？","어느 헬스클럽에서 해?"],["多英","就在地铁站附近的健身房。我觉得那家不错。","바로 지하철역 근처 헬스클럽이야. 나는 거기가 괜찮은 것 같아."]],"patterns":[["비교","你比以前瘦了。","Nǐ bǐ yǐqián shòu le.","당신은 예전보다 살이 빠졌네요."],["↳ 거리","我家比他家近。","Wǒ jiā bǐ tā jiā jìn.","우리 집은 그의 집보다 가까워요."],["↳ 속도","飞机比火车快。","Fēijī bǐ huǒchē kuài.","비행기가 기차보다 빨라요."],["동작 횟수","一个星期练三次。","Yí ge xīngqī liàn sān cì.","일주일에 세 번 연습해요."],["↳ 가다","一个星期去一次。","Yí ge xīngqī qù yí cì.","일주일에 한 번 가요."],["↳ 배우다","一个星期学两次。","Yí ge xīngqī xué liǎng cì.","일주일에 두 번 배워요."],["아주 ~하다","他们开心极了。","Tāmen kāixīn jí le.","그들은 아주 즐거워요."],["↳ 귀엽다","他们可爱极了。","Tāmen kě'ài jí le.","그들은 아주 귀여워요."],["↳ 친절하다","他们热情极了。","Tāmen rèqíng jí le.","그들은 아주 친절해요."]],"pages":{"grammar":"pp.114–115","read":"p.112","dialog":"p.110","patterns":"p.108"}},{"l":9,"topic":"당신은 무슨 요리를 하고 있어요?","headline":"유명한 중국 음식점에 가다","grammar":[["是…的","이미 일어난 일의 시간·장소·방식·목적·대상을 강조한다. **是**는 긍정문에서 생략할 수 있다. 주어가 **这·那**이거나 부정형 **不是…的**를 쓰면 **是**를 유지한다.",[["他(是)昨天来的。","그는 어제 왔다."],["我不是来找你的。","나는 너를 찾아온 게 아니다."],["这是在哪儿买的？","이건 어디서 산 거니?"]]],["别","**别 + 동사 (+ 了)**. ‘~하지 마라’. **不要**도 금지에 쓰이며 교재에서는 명령의 어감이 더 강하다고 설명한다.",[["别担心，我陪你去。","걱정하지 마세요. 제가 같이 갈게요."]]],["동태조사 着","**동사 + 着 (+ 목적어)**는 상태나 동작이 이어짐을 나타낸다. 부정은 **没(有) + 동사 + 着**.",[["有的人站着，有的人坐着。","어떤 사람은 서 있고, 어떤 사람은 앉아 있다."],["他没有躺着。","그는 누워 있지 않다."]]],["V₁ + 着 + V₂","앞 동작이 뒤 동작의 방식이나 동반 상태를 나타낸다. **正·正在·在** 및 문장 끝 **呢**와 함께 쓰일 수 있다.",[["我们走着去医院。","우리는 걸어서 병원에 간다."],["他们在站着聊天呢。","그들은 서서 이야기하고 있다."]]]],"tip":"p.122 **爱 + 동사 (+ 목적어)**는 ‘~하기를 아주 좋아하다’, p.124 **带 + 대상 + 동사**는 ‘~를 데리고 …하다’이다.","words":[{"id":"9-new-1","l":9,"kind":"new","src":"p.121 · 회화","zh":"欢迎","py":"huānyíng","ko":"환영하다"},{"id":"9-new-2","l":9,"kind":"new","src":"p.121 · 회화","zh":"快","py":"kuài","ko":"빨리, 어서 / 빠르다"},{"id":"9-new-3","l":9,"kind":"new","src":"p.121 · 회화","zh":"打车","py":"dǎchē","ko":"택시를 타다"},{"id":"9-new-4","l":9,"kind":"new","src":"p.121 · 회화","zh":"别","py":"bié","ko":"~하지 마라"},{"id":"9-new-5","l":9,"kind":"new","src":"p.121 · 회화","zh":"站","py":"zhàn","ko":"서다"},{"id":"9-new-6","l":9,"kind":"new","src":"p.121 · 회화","zh":"着","py":"zhe","ko":"~한 채 있다, ~하고 있다"},{"id":"9-new-7","l":9,"kind":"new","src":"p.121 · 회화","zh":"坐","py":"zuò","ko":"앉다"},{"id":"9-new-8","l":9,"kind":"new","src":"p.121 · 회화","zh":"香","py":"xiāng","ko":"향기롭다, 음식이 맛있다"},{"id":"9-new-9","l":9,"kind":"new","src":"p.121 · 회화","zh":"希望","py":"xīwàng","ko":"희망하다, 바라다"},{"id":"9-new-10","l":9,"kind":"new","src":"p.121 · 회화","zh":"担心","py":"dānxīn","ko":"걱정하다"},{"id":"9-new-11","l":9,"kind":"new","src":"p.121 · 회화","zh":"爱","py":"ài","ko":"사랑하다, ~하기를 좋아하다"},{"id":"9-new-12","l":9,"kind":"new","src":"p.121 · 본문","zh":"辣","py":"là","ko":"맵다"},{"id":"9-new-13","l":9,"kind":"new","src":"p.121 · 본문","zh":"最","py":"zuì","ko":"가장, 제일"},{"id":"9-new-14","l":9,"kind":"new","src":"p.121 · 본문","zh":"麻辣香锅","py":"málà xiāngguō","ko":"마라샹궈"},{"id":"9-new-15","l":9,"kind":"new","src":"p.121 · 본문","zh":"带","py":"dài","ko":"데리다, 가지다"},{"id":"9-new-16","l":9,"kind":"new","src":"p.121 · 본문","zh":"有名","py":"yǒumíng","ko":"유명하다"},{"id":"9-new-17","l":9,"kind":"new","src":"p.121 · 본문","zh":"时候","py":"shíhou","ko":"때, 동안"},{"id":"9-new-18","l":9,"kind":"new","src":"p.121 · 본문","zh":"半天","py":"bàntiān","ko":"한참 동안"},{"id":"9-new-19","l":9,"kind":"new","src":"p.121 · 본문","zh":"不过","py":"búguò","ko":"그런데, 그러나"},{"id":"9-extra-1","l":9,"kind":"extra","src":"p.121 · 단어 Plus","zh":"酸","py":"suān","ko":"시다"},{"id":"9-extra-2","l":9,"kind":"extra","src":"p.121 · 단어 Plus","zh":"甜","py":"tián","ko":"달다"},{"id":"9-extra-3","l":9,"kind":"extra","src":"p.121 · 단어 Plus","zh":"苦","py":"kǔ","ko":"쓰다"},{"id":"9-extra-4","l":9,"kind":"extra","src":"p.121 · 단어 Plus","zh":"咸","py":"xián","ko":"짜다"},{"id":"9-extra-5","l":9,"kind":"extra","src":"p.123 · 문화","zh":"家常菜","py":"jiāchángcài","ko":"집밥, 가정식 요리"},{"id":"9-extra-6","l":9,"kind":"extra","src":"p.123 · 문화","zh":"西红柿炒鸡蛋","py":"xīhóngshì chǎo jīdàn","ko":"토마토 달걀볶음"},{"id":"9-extra-7","l":9,"kind":"extra","src":"p.123 · 문화","zh":"炒土豆丝","py":"chǎo tǔdòusī","ko":"감자채 볶음"},{"id":"9-extra-8","l":9,"kind":"extra","src":"p.123 · 문화","zh":"地三鲜","py":"dìsānxiān","ko":"가지·감자·고추 볶음"},{"id":"9-extra-9","l":9,"kind":"extra","src":"p.123 · 문화","zh":"红烧肉","py":"hóngshāoròu","ko":"간장 고기찜"},{"id":"9-extra-10","l":9,"kind":"extra","src":"p.125 · New 단어","zh":"海边","py":"hǎibiān","ko":"바닷가"},{"id":"9-extra-11","l":9,"kind":"extra","src":"p.127 · New 단어","zh":"陪","py":"péi","ko":"모시다, 동반하다"},{"id":"9-extra-12","l":9,"kind":"extra","src":"p.127 · New 단어","zh":"下雨","py":"xiàyǔ","ko":"비가 오다, 비가 내리다"},{"id":"9-extra-13","l":9,"kind":"extra","src":"p.127 · New 단어","zh":"有的","py":"yǒude","ko":"어떤 것, 어떤 사람"}],"read":[["小婷爱吃辣的，她最喜欢吃麻辣香锅。","Xiǎotíng ài chī là de, tā zuì xǐhuan chī málà xiāngguō.","샤오팅은 매운 음식을 즐겨 먹고, 마라샹궈를 가장 좋아한다."],["今天东建带她去了一家餐厅。","Jīntiān Dōngjiàn dài tā qùle yì jiā cāntīng.","오늘 동건은 그녀를 데리고 한 식당에 갔다."],["东建说这家非常有名。","Dōngjiàn shuō zhè jiā fēicháng yǒumíng.","동건은 이 식당이 아주 유명하다고 말했다."],["他们到餐厅的时候，有几个人在门口等着。","Tāmen dào cāntīng de shíhou, yǒu jǐ ge rén zài ménkǒu děngzhe.","두 사람이 식당에 도착했을 때 입구에서 몇 사람이 기다리고 있었다."],["他们等了半天才进去，不过他们吃得很开心。","Tāmen děngle bàntiān cái jìnqu, búguò tāmen chī de hěn kāixīn.","두 사람은 한참 기다린 뒤에야 들어갔지만 즐겁게 먹었다."]],"dialog":[["小婷","欢迎欢迎！快进来吧！你们是怎么来的？","환영해! 어서 들어와! 너희 어떻게 왔어?"],["东建","我们是打车来的。","우리는 택시 타고 왔어."],["小婷","你们别站着了，快坐吧！","서 있지 말고 어서 앉아!"],["东建","谢谢。你在做什么菜呢？真香啊！","고마워. 무슨 요리를 하고 있어? 냄새 정말 좋다!"],["小婷","我正在做中国菜呢，希望你们喜欢。","지금 중국 요리를 하고 있어. 너희가 좋아하면 좋겠다."],["东建","别担心，我们都爱吃中国菜。","걱정 마. 우리 모두 중국 요리를 즐겨 먹어."]],"patterns":[["방법 강조","我们是打车来的。","Wǒmen shì dǎchē lái de.","우리는 택시를 타고 왔어요."],["↳ 시간 강조","我们是上个月来的。","Wǒmen shì shàng ge yuè lái de.","우리는 지난달에 왔어요."],["↳ 출발지 강조","我们是从上海来的。","Wǒmen shì cóng Shànghǎi lái de.","우리는 상하이에서 왔어요."],["금지와 권유","别站着了，快坐吧！","Bié zhànzhe le, kuài zuò ba!","서 있지 말고, 어서 앉으세요!"],["↳ 앉아 있다 / 가다","别坐着了，快走吧！","Bié zuòzhe le, kuài zǒu ba!","앉아 있지 말고, 어서 가세요!"],["↳ 누워 있다 / 일어나다","别躺着了，快起床吧！","Bié tǎngzhe le, kuài qǐchuáng ba!","누워 있지 말고, 어서 일어나세요!"],["상태 지속","有几个人在门口等着。","Yǒu jǐ ge rén zài ménkǒu děngzhe.","몇 사람이 입구에서 기다리고 있어요."],["↳ 서 있다","一个学生在门口站着。","Yí ge xuésheng zài ménkǒu zhànzhe.","학생 한 명이 입구에 서 있어요."],["↳ 엎드려 있다","一只猫在门口趴着。","Yì zhī māo zài ménkǒu pāzhe.","고양이 한 마리가 입구에 엎드려 있어요."]],"pages":{"grammar":"pp.126–127","read":"p.124","dialog":"p.122","patterns":"p.120"}},{"l":10,"topic":"봄이 점점 짧아져요","headline":"편의점에서 비를 피하다","grammar":[["越来越","시간이 지나면서 정도가 점점 강해짐을 나타낸다. **越来越 + 형용사/상태 표현 (+ 了)**. **동사 + 得 + 越来越 + 형용사** 형태도 쓴다.",[["越来越多的人想去国外工作。","갈수록 많은 사람이 외국에서 일하고 싶어 한다."],["雨下得越来越大了。","비가 점점 세차게 내린다."]]],["该","**该 + 동사**는 ‘마땅히 ~해야 한다’. 부정은 **不该 + 동사**이다. **该怎么 + 동사**는 ‘어떻게 ~해야 할까’.",[["你该好好儿学习。","너는 열심히 공부해야 한다."],["我们不该走这条路。","우리는 이 길로 가면 안 된다."]]],["只好","**只好 + 동사구**는 상황 때문에 선택지가 없어 ‘어쩔 수 없이 ~하다’라는 뜻이다.",[["家里没有药，她只好去买药了。","집에 약이 없어서 그녀는 어쩔 수 없이 약을 사러 갔다."]]]],"tip":"p.134 **我来开**의 **来**는 행동을 자기가 맡겠다는 뜻이다. p.136의 **突然**은 ‘갑자기, 문득’이라는 뜻으로 대개 술어 앞에 둔다.","words":[{"id":"10-new-1","l":10,"kind":"new","src":"p.133 · 회화","zh":"热","py":"rè","ko":"덥다"},{"id":"10-new-2","l":10,"kind":"new","src":"p.133 · 회화","zh":"开","py":"kāi","ko":"켜다, 틀다, 열다"},{"id":"10-new-3","l":10,"kind":"new","src":"p.133 · 회화","zh":"空调","py":"kōngtiáo","ko":"에어컨"},{"id":"10-new-4","l":10,"kind":"new","src":"p.133 · 회화","zh":"来","py":"lái","ko":"동사 앞에서 자기가 그 행동을 맡겠다는 의지를 나타냄"},{"id":"10-new-5","l":10,"kind":"new","src":"p.133 · 회화","zh":"春天","py":"chūntiān","ko":"봄"},{"id":"10-new-6","l":10,"kind":"new","src":"p.133 · 회화","zh":"越来越","py":"yuè lái yuè","ko":"갈수록, 점점 더"},{"id":"10-new-7","l":10,"kind":"new","src":"p.133 · 회화","zh":"短","py":"duǎn","ko":"짧다"},{"id":"10-new-8","l":10,"kind":"new","src":"p.133 · 회화","zh":"夏天","py":"xiàtiān","ko":"여름"},{"id":"10-new-9","l":10,"kind":"new","src":"p.133 · 회화","zh":"而且","py":"érqiě","ko":"게다가, 또한"},{"id":"10-new-10","l":10,"kind":"new","src":"p.133 · 회화","zh":"该","py":"gāi","ko":"마땅히 ~해야 한다"},{"id":"10-new-11","l":10,"kind":"new","src":"p.133 · 회화","zh":"怕","py":"pà","ko":"두렵다, 무섭다"},{"id":"10-new-12","l":10,"kind":"new","src":"p.133 · 본문","zh":"下雨","py":"xiàyǔ","ko":"비가 오다, 비가 내리다"},{"id":"10-new-13","l":10,"kind":"new","src":"p.133 · 본문","zh":"雨","py":"yǔ","ko":"비"},{"id":"10-new-14","l":10,"kind":"new","src":"p.133 · 본문","zh":"天","py":"tiān","ko":"하늘, 날씨"},{"id":"10-new-15","l":10,"kind":"new","src":"p.133 · 본문","zh":"晴","py":"qíng","ko":"하늘이 맑다"},{"id":"10-new-16","l":10,"kind":"new","src":"p.133 · 본문","zh":"(雨)伞","py":"(yǔ)sǎn","ko":"우산"},{"id":"10-new-17","l":10,"kind":"new","src":"p.133 · 본문","zh":"出门","py":"chūmén","ko":"외출하다"},{"id":"10-new-18","l":10,"kind":"new","src":"p.133 · 본문","zh":"下午","py":"xiàwǔ","ko":"오후"},{"id":"10-new-19","l":10,"kind":"new","src":"p.133 · 본문","zh":"便利店","py":"biànlìdiàn","ko":"편의점"},{"id":"10-new-20","l":10,"kind":"new","src":"p.133 · 본문","zh":"突然","py":"tūrán","ko":"갑자기"},{"id":"10-new-21","l":10,"kind":"new","src":"p.133 · 본문","zh":"只好","py":"zhǐhǎo","ko":"할 수 없이, 어쩔 수 없이"},{"id":"10-new-22","l":10,"kind":"new","src":"p.133 · 본문","zh":"停","py":"tíng","ko":"멈추다, 그치다"},{"id":"10-extra-1","l":10,"kind":"extra","src":"p.133 · 단어 Plus","zh":"阴","py":"yīn","ko":"흐리다"},{"id":"10-extra-2","l":10,"kind":"extra","src":"p.133 · 단어 Plus","zh":"下雪","py":"xiàxuě","ko":"눈이 내리다"},{"id":"10-extra-3","l":10,"kind":"extra","src":"p.133 · 단어 Plus","zh":"刮风","py":"guāfēng","ko":"바람이 불다"},{"id":"10-extra-4","l":10,"kind":"extra","src":"p.133 · 단어 Plus","zh":"打雷","py":"dǎléi","ko":"천둥이 치다"},{"id":"10-extra-5","l":10,"kind":"extra","src":"p.135 · 문화","zh":"沙尘暴","py":"shāchénbào","ko":"모래먼지 폭풍, 교재 문화란에서는 황사로 풀이"},{"id":"10-extra-6","l":10,"kind":"extra","src":"p.136 · New 단어","zh":"回国","py":"huíguó","ko":"귀국하다"},{"id":"10-extra-7","l":10,"kind":"extra","src":"p.137 · New 단어","zh":"奇怪","py":"qíguài","ko":"이상하다"},{"id":"10-extra-8","l":10,"kind":"extra","src":"p.137 · New 단어","zh":"摔倒","py":"shuāidǎo","ko":"넘어지다, 엎어지다"},{"id":"10-extra-9","l":10,"kind":"extra","src":"p.137 · New 단어","zh":"停电","py":"tíngdiàn","ko":"정전되다"},{"id":"10-extra-10","l":10,"kind":"extra","src":"p.139 · New 단어","zh":"国外","py":"guówài","ko":"외국, 국외"},{"id":"10-extra-11","l":10,"kind":"extra","src":"p.139 · New 단어","zh":"都","py":"dōu","ko":"벌써, 이미"},{"id":"10-extra-12","l":10,"kind":"extra","src":"p.139 · New 단어","zh":"路","py":"lù","ko":"길"},{"id":"10-extra-13","l":10,"kind":"extra","src":"p.139 · New 단어","zh":"晚","py":"wǎn","ko":"늦다"},{"id":"10-extra-14","l":10,"kind":"extra","src":"p.141 · New 단어","zh":"坏","py":"huài","ko":"고장 나다, 상하다"},{"id":"10-extra-15","l":10,"kind":"extra","src":"p.141 · New 단어","zh":"怎么办","py":"zěnme bàn","ko":"어떻게 하지?"}],"read":[["夏天到了，天气越来越热了，而且最近经常下雨。","Xiàtiān dào le, tiānqì yuè lái yuè rè le, érqiě zuìjìn jīngcháng xiàyǔ.","여름이 와서 날씨가 점점 더워졌고, 게다가 요즘 비가 자주 온다."],["今天早上天很晴，东建没带伞就出门了。","Jīntiān zǎoshang tiān hěn qíng, Dōngjiàn méi dài sǎn jiù chūmén le.","오늘 아침 하늘이 맑아서 동건은 우산을 챙기지 않고 나갔다."],["下午，他去便利店的时候，突然下雨了。","Xiàwǔ, tā qù biànlìdiàn de shíhou, tūrán xiàyǔ le.","오후에 그가 편의점에 갔을 때 갑자기 비가 내렸다."],["外边雨下得越来越大，他只好在便利店等着雨停。","Wàibian yǔ xià de yuè lái yuè dà, tā zhǐhǎo zài biànlìdiàn děngzhe yǔ tíng.","밖에 비가 갈수록 세차게 내려서 그는 어쩔 수 없이 편의점에서 비가 그치기를 기다렸다."]],"dialog":[["东建","今天怎么这么热？","오늘 왜 이렇게 덥죠?"],["惠珍","是啊，热死了。我们开空调吧。","그러게요. 더워 죽겠어요. 에어컨을 켜요."],["东建","好的，我来开。","좋아요. 제가 켤게요."],["惠珍","这几年春天越来越短了，夏天来得很早。","요 몇 년 봄이 점점 짧아지고 여름이 일찍 와요."],["东建","而且夏天越来越热了。","게다가 여름은 갈수록 더워지고요."],["惠珍","真不知道今年夏天该怎么过！","올해 여름을 어떻게 보내야 할지 정말 모르겠어요!"],["东建","我也是，我很怕热。","저도 그래요. 더위가 정말 무서워요."]],"patterns":[["점점 ~하다","春天越来越短了。","Chūntiān yuè lái yuè duǎn le.","봄이 점점 짧아져요."],["↳ 날씨","天气越来越热了。","Tiānqì yuè lái yuè rè le.","날씨가 점점 더워져요."],["↳ 나이","他越来越年轻了。","Tā yuè lái yuè niánqīng le.","그는 점점 젊어져요."],["어떻게 해야 할지 모르다","真不知道夏天该怎么过！","Zhēn bù zhīdào xiàtiān gāi zěnme guò!","여름을 어떻게 보내야 할지 정말 모르겠어요!"],["↳ 중국어 공부","真不知道汉语该怎么学！","Zhēn bù zhīdào Hànyǔ gāi zěnme xué!","중국어를 어떻게 공부해야 할지 정말 모르겠어요!"],["↳ 시험 준비","真不知道考试该怎么准备！","Zhēn bù zhīdào kǎoshì gāi zěnme zhǔnbèi!","시험을 어떻게 준비해야 할지 정말 모르겠어요!"],["어쩔 수 없이 ~하다","他只好等着雨停。","Tā zhǐhǎo děngzhe yǔ tíng.","그는 어쩔 수 없이 비가 그치기를 기다려요."],["↳ 새 차","他只好买新车了。","Tā zhǐhǎo mǎi xīnchē le.","그는 어쩔 수 없이 새 차를 샀어요."],["↳ 라면","他只好吃方便面了。","Tā zhǐhǎo chī fāngbiànmiàn le.","그는 어쩔 수 없이 라면을 먹었어요."]],"pages":{"grammar":"pp.138–139","read":"p.136","dialog":"p.134","patterns":"p.132"}},{"l":11,"topic":"나는 강원도에 여행 갈 계획이에요","headline":"상하이 출장 에피소드","grammar":[["打算","명사로 ‘생각, 계획’. 동사로 **打算 + 동사구**는 ‘~할 계획이다’.",[["明年你有什么打算吗？","내년에 무슨 계획이 있니?"],["明年我打算去美国学习。","내년에 미국에 공부하러 갈 계획이야."]]],["사역동사 让","**A + 让 + B + 동사구**. A가 B에게 ~하도록 시킨다. **不·没**는 **让** 앞에 둔다. **让** 바로 뒤에 **了·过**를 붙이지 않는다. 구어에서 **叫**도 쓴다.",[["老师让我们写作业。","선생님은 우리에게 숙제를 하라고 하셨다."],["妈妈不让我看手机。","엄마는 내가 휴대폰을 보지 못하게 한다."]]],["会 · 능력","**会 + 동사**는 배워서 ‘~할 줄 안다’. **不会**는 ‘~할 줄 모른다’.",[["我会骑自行车。","나는 자전거를 탈 줄 안다."],["我不会打网球。","나는 테니스를 칠 줄 모른다."]]],["会 · 추측","**会 + 동사/상태 표현 (+ 的)**는 ‘~할 것이다’. 문장 끝 **的**는 확신을 더한다. **不会**는 ‘~하지 않을 것이다, ~할 리 없다’.",[["她今天晚上一定会来的。","그녀는 오늘 저녁에 분명히 올 거야."],["他不会骗我的。","그는 나를 속이지 않을 거야."]]]],"tip":"p.148의 **他想妹妹一定会喜欢的**에서 **想**은 ‘생각하다’라는 동사이다. 이 뜻일 때 **觉得**로 바꿔 쓸 수 있다.","words":[{"id":"11-new-1","l":11,"kind":"new","src":"p.145 · 회화","zh":"暑假","py":"shǔjià","ko":"여름 방학, 여름휴가"},{"id":"11-new-2","l":11,"kind":"new","src":"p.145 · 회화","zh":"打算","py":"dǎsuàn","ko":"생각, 계획 / ~할 계획이다"},{"id":"11-new-3","l":11,"kind":"new","src":"p.145 · 회화","zh":"旅游","py":"lǚyóu","ko":"여행하다"},{"id":"11-new-4","l":11,"kind":"new","src":"p.145 · 회화","zh":"风景","py":"fēngjǐng","ko":"풍경"},{"id":"11-new-5","l":11,"kind":"new","src":"p.145 · 회화","zh":"美","py":"měi","ko":"아름답다"},{"id":"11-new-6","l":11,"kind":"new","src":"p.145 · 회화","zh":"美食","py":"měishí","ko":"맛있는 음식"},{"id":"11-new-7","l":11,"kind":"new","src":"p.145 · 회화","zh":"别","py":"bié","ko":"다른"},{"id":"11-new-8","l":11,"kind":"new","src":"p.145 · 회화","zh":"出差","py":"chūchāi","ko":"출장하다"},{"id":"11-new-9","l":11,"kind":"new","src":"p.145 · 회화","zh":"那","py":"nà","ko":"그러면, 그렇다면"},{"id":"11-new-10","l":11,"kind":"new","src":"p.145 · 회화","zh":"江原道","py":"Jiāngyuán Dào","ko":"강원도"},{"id":"11-new-11","l":11,"kind":"new","src":"p.145 · 회화","zh":"上海","py":"Shànghǎi","ko":"상하이"},{"id":"11-new-12","l":11,"kind":"new","src":"p.145 · 회화","zh":"田子坊","py":"Tiánzǐfāng","ko":"톈쯔팡, 전자방"},{"id":"11-new-13","l":11,"kind":"new","src":"p.145 · 본문","zh":"最后","py":"zuìhòu","ko":"최후, 마지막"},{"id":"11-new-14","l":11,"kind":"new","src":"p.145 · 본문","zh":"特色","py":"tèsè","ko":"특색, 특징 / 특색 있다"},{"id":"11-new-15","l":11,"kind":"new","src":"p.145 · 본문","zh":"小店","py":"xiǎodiàn","ko":"작은 가게"},{"id":"11-new-16","l":11,"kind":"new","src":"p.145 · 본문","zh":"让","py":"ràng","ko":"~하게 하다, ~하도록 시키다"},{"id":"11-new-17","l":11,"kind":"new","src":"p.145 · 본문","zh":"纪念品","py":"jìniànpǐn","ko":"기념품"},{"id":"11-new-18","l":11,"kind":"new","src":"p.145 · 본문","zh":"礼物","py":"lǐwù","ko":"선물"},{"id":"11-new-19","l":11,"kind":"new","src":"p.145 · 본문","zh":"想","py":"xiǎng","ko":"생각하다, ~라고 여기다"},{"id":"11-new-20","l":11,"kind":"new","src":"p.145 · 본문","zh":"一定","py":"yídìng","ko":"반드시, 꼭"},{"id":"11-new-21","l":11,"kind":"new","src":"p.145 · 본문","zh":"会","py":"huì","ko":"~할 것이다"},{"id":"11-extra-1","l":11,"kind":"extra","src":"p.145 · 단어 Plus","zh":"背包旅行","py":"bēibāo lǚxíng","ko":"배낭여행"},{"id":"11-extra-2","l":11,"kind":"extra","src":"p.145 · 단어 Plus","zh":"蜜月旅行","py":"mìyuè lǚxíng","ko":"신혼여행"},{"id":"11-extra-3","l":11,"kind":"extra","src":"p.145 · 단어 Plus","zh":"野营","py":"yěyíng","ko":"캠핑하다"},{"id":"11-extra-4","l":11,"kind":"extra","src":"p.145 · 단어 Plus","zh":"郊游","py":"jiāoyóu","ko":"교외로 소풍 가다"},{"id":"11-extra-5","l":11,"kind":"extra","src":"p.147 · 문화","zh":"上海","py":"Shànghǎi","ko":"상하이"},{"id":"11-extra-6","l":11,"kind":"extra","src":"p.147 · 문화","zh":"长江","py":"Chángjiāng","ko":"창장, 장강"},{"id":"11-extra-7","l":11,"kind":"extra","src":"p.147 · 문화","zh":"外滩","py":"Wàitān","ko":"와이탄"},{"id":"11-extra-8","l":11,"kind":"extra","src":"p.147 · 문화","zh":"东方明珠","py":"Dōngfāng Míngzhū","ko":"동방명주"},{"id":"11-extra-9","l":11,"kind":"extra","src":"p.147 · 문화","zh":"豫园","py":"Yùyuán","ko":"예원"},{"id":"11-extra-10","l":11,"kind":"extra","src":"p.147 · 문화","zh":"新天地","py":"Xīntiāndì","ko":"신천지"},{"id":"11-extra-11","l":11,"kind":"extra","src":"p.147 · 문화","zh":"田子坊","py":"Tiánzǐfāng","ko":"톈쯔팡"},{"id":"11-extra-12","l":11,"kind":"extra","src":"p.149 · New 단어","zh":"小吃","py":"xiǎochī","ko":"간단한 음식, 스낵"},{"id":"11-extra-13","l":11,"kind":"extra","src":"p.149 · New 단어","zh":"信","py":"xìn","ko":"편지"},{"id":"11-extra-14","l":11,"kind":"extra","src":"p.149 · New 단어","zh":"感动","py":"gǎndòng","ko":"감동하다"},{"id":"11-extra-15","l":11,"kind":"extra","src":"p.151 · New 단어","zh":"骗","py":"piàn","ko":"속이다"}],"read":[["今天是东建在上海出差的最后一天，下午他去了田子坊，那里有很多特色小店。","Jīntiān shì Dōngjiàn zài Shànghǎi chūchāi de zuìhòu yì tiān, xiàwǔ tā qùle Tiánzǐfāng, nàli yǒu hěn duō tèsè xiǎodiàn.","오늘은 동건의 상하이 출장 마지막 날이다. 오후에 그는 톈쯔팡에 갔는데, 그곳에는 특색 있는 작은 가게가 많았다."],["来上海前，东建的妹妹让他买上海的纪念品。","Lái Shànghǎi qián, Dōngjiàn de mèimei ràng tā mǎi Shànghǎi de jìniànpǐn.","상하이에 오기 전, 동건의 여동생은 그에게 상하이 기념품을 사 오라고 했다."],["他在田子坊给妹妹买了很多礼物，他想妹妹一定会喜欢的。","Tā zài Tiánzǐfāng gěi mèimei mǎile hěn duō lǐwù, tā xiǎng mèimei yídìng huì xǐhuan de.","그는 톈쯔팡에서 여동생에게 줄 선물을 많이 샀다. 여동생이 분명 좋아하리라고 생각했다."]],"dialog":[["东建","暑假了，你有什么打算吗？","여름 방학인데, 무슨 계획 있어?"],["小婷","我打算去江原道旅游。","나는 강원도에 여행 갈 계획이야."],["东建","那里的风景很美，美食也很多。","거기는 풍경이 아름답고 맛있는 음식도 많아."],["小婷","别的朋友也这么说。你有没有旅游的打算？","다른 친구도 그렇게 말했어. 너는 여행할 계획 있어?"],["东建","下星期我得去上海出差。","다음 주에 나는 상하이로 출장을 가야 해."],["小婷","那你可以去田子坊逛逛。","그럼 톈쯔팡에 가서 구경할 수 있겠네."]],"patterns":[["계획","我打算去江原道旅游。","Wǒ dǎsuàn qù Jiāngyuán Dào lǚyóu.","나는 강원도로 여행 갈 계획이에요."],["↳ 유학","我打算去加拿大留学。","Wǒ dǎsuàn qù Jiānádà liúxué.","나는 캐나다로 유학 갈 계획이에요."],["↳ 출장","我打算去英国出差。","Wǒ dǎsuàn qù Yīngguó chūchāi.","나는 영국으로 출장 갈 계획이에요."],["~에게 ~하라고 하다","妹妹让我买上海的纪念品。","Mèimei ràng wǒ mǎi Shànghǎi de jìniànpǐn.","여동생이 나에게 상하이 기념품을 사 오라고 했어요."],["↳ 방 청소","妈妈让我打扫房间。","Māma ràng wǒ dǎsǎo fángjiān.","엄마가 나에게 방을 청소하라고 하셨어요."],["↳ 공부","爸爸让我学习。","Bàba ràng wǒ xuéxí.","아빠가 나에게 공부하라고 하셨어요."],["확신을 담은 추측","她一定会喜欢的。","Tā yídìng huì xǐhuan de.","그녀는 분명히 좋아할 거예요."],["↳ 만족","她一定会满意的。","Tā yídìng huì mǎnyì de.","그녀는 분명히 만족할 거예요."],["↳ 실망","她一定会失望的。","Tā yídìng huì shīwàng de.","그녀는 분명히 실망할 거예요."]],"pages":{"grammar":"pp.150–151","read":"p.148","dialog":"p.146","patterns":"p.144"}},{"l":12,"topic":"나는 당신들이 보고 싶을 거예요","headline":"한국 생활을 회상하며","grammar":[["就要…了","**(시간) + 就要 + 동사구 + 了**는 ‘곧 ~할 것이다’. **要…了**, **快(要)…了**도 임박을 나타낸다. 교재 문형에서 **快(要)…了** 앞에는 구체적인 시간 표현을 두지 않는다.",[["姐姐六月就要结婚了。","언니는 6월에 곧 결혼한다."],["公共汽车快要出发了。","버스가 곧 출발한다."]]],["舍不得","사람·물건을 놓기 아쉽거나 돈·시간 등을 쓰기 아깝다는 뜻이다. 명사, 동사구, 절이 올 수 있다.",[["她舍不得离开韩国。","그녀는 한국을 떠나기 아쉬워한다."],["他舍不得花钱买衣服。","그는 옷 사는 데 돈 쓰기를 아까워한다."]]],["시량보어 · 지속 시간","**동사 + 목적어 + 동사 + 시량보어** 또는 **동사 + 시량보어 + (的) + 목적어**. 행동이나 상태가 얼마나 오래 이어졌는지 나타낸다.",[["他学汉语学了一年。","그는 1년 동안 중국어를 배웠다."],["他看了两个小时的电影。","그는 두 시간 동안 영화를 봤다."]]],["시량보어 · 경과 시간","**来·去·回·离开·毕业·结婚**처럼 일어난 시점이 분명한 동작 뒤에서는 그 일이 일어난 뒤 흐른 시간을 나타낸다. **동사 (+ 목적어) + 기간 + 了**.",[["他来首尔半年了。","그는 서울에 온 지 반년이 됐다."],["她回中国两年了。","그녀는 중국으로 돌아간 지 2년이 됐다."]]]],"tip":"p.160의 **已经**는 ‘이미, 벌써’이다. **他已经走了**처럼 술어 앞에 둘 수 있고, 본문의 **来韩国已经两年了**처럼 경과 기간 앞에도 쓴다.","words":[{"id":"12-new-1","l":12,"kind":"new","src":"p.157 · 회화","zh":"就要…了","py":"jiùyào…le","ko":"곧 ~할 것이다, 곧 ~하려고 하다"},{"id":"12-new-2","l":12,"kind":"new","src":"p.157 · 회화","zh":"回国","py":"huíguó","ko":"귀국하다"},{"id":"12-new-3","l":12,"kind":"new","src":"p.157 · 회화","zh":"舍不得","py":"shěbude","ko":"아쉬워하다, 아까워하다"},{"id":"12-new-4","l":12,"kind":"new","src":"p.157 · 회화","zh":"帮助","py":"bāngzhù","ko":"돕다 / 도움"},{"id":"12-new-5","l":12,"kind":"new","src":"p.157 · 회화","zh":"照顾","py":"zhàogù","ko":"돌보다, 챙겨 주다"},{"id":"12-new-6","l":12,"kind":"new","src":"p.157 · 회화","zh":"以后","py":"yǐhòu","ko":"이후, 나중"},{"id":"12-new-7","l":12,"kind":"new","src":"p.157 · 회화","zh":"韩语","py":"Hányǔ","ko":"한국어"},{"id":"12-new-8","l":12,"kind":"new","src":"p.157 · 회화","zh":"努力","py":"nǔlì","ko":"노력하다, 힘쓰다"},{"id":"12-new-9","l":12,"kind":"new","src":"p.157 · 본문","zh":"已经","py":"yǐjīng","ko":"이미, 벌써"},{"id":"12-new-10","l":12,"kind":"new","src":"p.157 · 본문","zh":"后天","py":"hòutiān","ko":"모레"},{"id":"12-new-11","l":12,"kind":"new","src":"p.157 · 본문","zh":"离开","py":"líkāi","ko":"떠나다, 헤어지다"},{"id":"12-new-12","l":12,"kind":"new","src":"p.157 · 본문","zh":"交","py":"jiāo","ko":"사귀다"},{"id":"12-new-13","l":12,"kind":"new","src":"p.157 · 본문","zh":"不同","py":"bù tóng","ko":"다르다"},{"id":"12-new-14","l":12,"kind":"new","src":"p.157 · 본문","zh":"国家","py":"guójiā","ko":"나라, 국가"},{"id":"12-new-15","l":12,"kind":"new","src":"p.157 · 본문","zh":"这些","py":"zhèxiē","ko":"이들, 이러한"},{"id":"12-new-16","l":12,"kind":"new","src":"p.157 · 본문","zh":"忘记","py":"wàngji","ko":"잊어버리다"},{"id":"12-extra-1","l":12,"kind":"extra","src":"p.157 · 단어 Plus","zh":"德国","py":"Déguó","ko":"독일"},{"id":"12-extra-2","l":12,"kind":"extra","src":"p.157 · 단어 Plus","zh":"泰国","py":"Tàiguó","ko":"태국"},{"id":"12-extra-3","l":12,"kind":"extra","src":"p.157 · 단어 Plus","zh":"印度","py":"Yìndù","ko":"인도"},{"id":"12-extra-4","l":12,"kind":"extra","src":"p.157 · 단어 Plus","zh":"菲律宾","py":"Fēilǜbīn","ko":"필리핀"},{"id":"12-extra-5","l":12,"kind":"extra","src":"p.159 · 문화","zh":"送钟","py":"sòng zhōng","ko":"시계를 선물하다"},{"id":"12-extra-6","l":12,"kind":"extra","src":"p.159 · 문화","zh":"送终","py":"sòng zhōng","ko":"임종을 지키다"},{"id":"12-extra-7","l":12,"kind":"extra","src":"p.159 · 문화","zh":"梨","py":"lí","ko":"배"},{"id":"12-extra-8","l":12,"kind":"extra","src":"p.159 · 문화","zh":"离","py":"lí","ko":"떠나다, 헤어지다"},{"id":"12-extra-9","l":12,"kind":"extra","src":"p.159 · 문화","zh":"伞","py":"sǎn","ko":"우산"},{"id":"12-extra-10","l":12,"kind":"extra","src":"p.159 · 문화","zh":"散","py":"sàn","ko":"흩어지다"},{"id":"12-extra-11","l":12,"kind":"extra","src":"p.161 · New 단어","zh":"那些","py":"nàxiē","ko":"그들, 그것들"},{"id":"12-extra-12","l":12,"kind":"extra","src":"p.161 · New 단어","zh":"善良","py":"shànliáng","ko":"착하다"},{"id":"12-extra-13","l":12,"kind":"extra","src":"p.161 · New 단어","zh":"性格","py":"xìnggé","ko":"성격"},{"id":"12-extra-14","l":12,"kind":"extra","src":"p.161 · New 단어","zh":"鼓励","py":"gǔlì","ko":"격려하다"}],"read":[["小婷来韩国已经两年了，她觉得时间过得真快。","Xiǎotíng lái Hánguó yǐjīng liǎng nián le, tā juéde shíjiān guò de zhēn kuài.","샤오팅은 한국에 온 지 벌써 2년이 됐다. 그녀는 시간이 정말 빨리 지났다고 느낀다."],["后天就要回国了，她很舍不得离开韩国、离开朋友。","Hòutiān jiùyào huíguó le, tā hěn shěbude líkāi Hánguó, líkāi péngyou.","모레면 곧 귀국한다. 그녀는 한국과 친구들을 떠나는 게 몹시 아쉽다."],["她在韩国交了很多不同国家的朋友，这些朋友给了她很大的帮助，她不会忘记他们的。","Tā zài Hánguó jiāole hěn duō bù tóng guójiā de péngyou, zhèxiē péngyou gěile tā hěn dà de bāngzhù, tā bú huì wàngji tāmen de.","그녀는 한국에서 여러 나라 친구를 많이 사귀었다. 친구들이 큰 도움을 주었고, 그녀는 그들을 잊지 않을 것이다."]],"dialog":[["东建","你星期五就要回国了，我们都很舍不得你。","너 금요일이면 곧 귀국하는구나. 우리 모두 너와 헤어지기 너무 아쉬워."],["小婷","我也是。真谢谢你们的帮助和照顾。我会想你们的。","나도 그래. 도와주고 챙겨 줘서 정말 고마워. 너희가 보고 싶을 거야."],["多英","你回去以后要好好儿学习韩语。","돌아가서도 한국어를 열심히 공부해야 해."],["小婷","我会努力的！希望你们来北京玩儿。","노력할게! 너희가 베이징으로 놀러 오면 좋겠어."],["东建","好的。我们一定去北京看你。","좋아. 우리가 꼭 베이징에 너를 보러 갈게."]],"patterns":[["곧 일어날 일","她星期五就要回国了。","Tā xīngqīwǔ jiùyào huíguó le.","그녀는 금요일에 곧 귀국해요."],["↳ 졸업","她下星期就要毕业了。","Tā xià xīngqī jiùyào bìyè le.","그녀는 다음 주에 곧 졸업해요."],["↳ 결혼","她后天就要结婚了。","Tā hòutiān jiùyào jiéhūn le.","그녀는 모레 곧 결혼해요."],["아쉬움","我们都很舍不得你。","Wǒmen dōu hěn shěbude nǐ.","우리는 모두 당신과 헤어지기 너무 아쉬워요."],["↳ 떠나다","我们都很舍不得离开。","Wǒmen dōu hěn shěbude líkāi.","우리는 모두 떠나기 너무 아쉬워요."],["↳ 출국하다","我们都很舍不得他出国。","Wǒmen dōu hěn shěbude tā chūguó.","우리는 모두 그가 출국해서 너무 아쉬워요."],["지난 시간","她来韩国两年了。","Tā lái Hánguó liǎng nián le.","그녀는 한국에 온 지 2년이 됐어요."],["↳ 귀국 후 5개월","她回国五个月了。","Tā huíguó wǔ ge yuè le.","그녀는 귀국한 지 5개월이 됐어요."],["↳ 유학 후 반년","她去留学半年了。","Tā qù liúxué bàn nián le.","그녀는 유학 간 지 반년이 됐어요."]],"pages":{"grammar":"pp.162–163","read":"p.160","dialog":"p.158","patterns":"p.156"}}]</script>
+  <script>
+    (() => {
+      "use strict";
+      const book = JSON.parse($("study-data").textContent);
+      const words = book.flatMap(unit => unit.words);
+      const writing = bank.filter(q => q.kind === "write");
+      const titles = {grammar:"문법 학습", reading:"본문 읽기", writing:"연습문제 4번 작문", words:"단어장", quiz:"연습문제"};
+      const studyKey = "chinese-conversation-step-2-study-7-12-v1";
+      const keyOf = (object, key, fallback) => Object.hasOwn(object, key) ? key : fallback;
+      const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+      const rich = value => esc(value).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      const modes = {read:"본문", dialog:"회화", patterns:"대표문장"};
+      const defaults = {page:Object.keys(state.records).length ? "quiz" : "grammar", lesson:"7", mode:"read", zh:true, py:true, ko:true, mask:false, reveal:false, list:true, only:false, reverse:false, category:"all", shuffle:false, hidePy:false, hideKo:false};
+      let prefs = {...defaults}, known = new Set(), drafts = {};
+      try {
+        const saved = JSON.parse(localStorage.getItem(studyKey) || "{}");
+        for (const k in defaults) if (typeof saved?.prefs?.[k] === typeof defaults[k]) prefs[k] = saved.prefs[k];
+        prefs.page = keyOf(titles, prefs.page, defaults.page);
+        prefs.mode = keyOf(modes, prefs.mode, "read");
+        if (!["all","new","extra"].includes(prefs.category)) prefs.category = "all";
+        if (!["all",...book.map(u => String(u.l))].includes(prefs.lesson)) prefs.lesson = "7";
+        if (Array.isArray(saved?.known)) known = new Set(words.filter(w=>saved.known.includes(w.id)).map(w=>w.id));
+        for (const q of writing) if (typeof saved?.drafts?.[q.id] === "string") drafts[q.id] = saved.drafts[q.id].slice(0,180);
+      } catch { /* Use in-memory study settings. */ }
+      function save() {
+        try { localStorage.setItem(studyKey, JSON.stringify({prefs,known:[...known],drafts})); }
+        catch { $("storage-note").hidden = false; }
+      }
+      const S = $("study-main"), C = $("study-controls");
+      const units = () => book.filter(u => prefs.lesson==="all" || String(u.l)===prefs.lesson);
+      const btn = (action,label,active=null,cls="chip",value="",disabled=false) =>
+        `<button type="button" data-do="${action}" data-value="${esc(value)}" class="${cls}"${active===null?"":' aria-pressed="'+active+'"'}${disabled?" disabled":""}>${esc(label)}</button>`;
+      const toggle = (key,label) => btn("toggle",label,prefs[key],"chip",key);
+      const group = (key, choices) => `<div class="switches">${Object.entries(choices).map(([v,name])=>btn(key,name,prefs[key]===v,"",v)).join("")}</div>`;
+      const line = (u,title,info) => `<div class="lesson-line"><span class="lesson-tag">${u.l}과</span><h3>${esc(title)}</h3><span class="study-meta">${esc(info)}</span></div>`;
+      const zh = (text,cls="zh-line") => `<p lang="zh-Hans" class="${cls}">${esc(text)}</p>`;
+      const py = text => `<p lang="zh-Latn-pinyin" class="roman">${esc(text)}</p>`;
+      const ko = text => `<p class="translation">${esc(text)}</p>`;
+      const reveal = (name,content) => `<div>${btn("one",name+" 보기",null,"recall")}<div hidden>${content}</div></div>`;
+      const number = n => String(n).padStart(2,"0");
+      const chapter = n => btn("lesson",n==="all"?"전체":n+"과",prefs.lesson===String(n),"",n);
+      function render() {
+        const page = prefs.page;
+        for (const b of $("pages").querySelectorAll("button")) {
+          if (b.dataset.page === page) b.setAttribute("aria-current","page");
+          else b.removeAttribute("aria-current");
+        }
+        $("study").hidden = page==="quiz";
+        $("quiz-page").hidden = page!=="quiz";
+        if (page==="quiz") return;
+        $("study-title").textContent = titles[page];
+        $("chapters").innerHTML = chapter("all")+book.map(u=>chapter(u.l)).join("");
+        const l = Number(prefs.lesson);
+        $("study-next").innerHTML = prefs.lesson==="all" ? "" :
+          btn("lesson","← 이전 과",null,"light",l-1,l===7)+btn("lesson","다음 과 →",null,"light",l+1,l===12);
+        ({grammar:renderRules,reading:renderReading,writing:renderWriting,words:renderWords})[page]();
+      }
+
+      function renderRules() {
+        const count = units().reduce((sum,u)=>sum+u.grammar.length,0);
+        C.innerHTML = `<div class="spread"><span class="study-meta">문법 ${count}개 · 한국어 뜻만 보고 중국어 예문을 떠올려 보세요.</span>${toggle("mask","중국어 예문 가리기")}</div>`;
+        S.innerHTML = units().map(u => line(u,u.topic,u.pages.grammar)+
+          '<div class="rule-grid">'+u.grammar.map(([name,rule,examples])=>`
+            <article class="panel study-box rule">
+              <h4>${esc(name)}</h4><p class="rule-desc">${rich(rule)}</p>
+              ${examples.map(([z,k])=>'<div class="sample">'+(prefs.mask?ko(k)+reveal("예문",zh(z)):zh(z)+ko(k))+'</div>').join("")}
+            </article>`).join("")+'</div>'+
+          `<p class="tip"><b>표현 팁</b>${rich(u.tip)}</p>`).join("");
+      }
+
+      function renderReading() {
+        const mode = prefs.mode;
+        const hasPy = mode!=="dialog";
+        C.innerHTML = `<div class="spread">${group("mode",modes)}<div class="cluster"><span class="study-meta">표시</span>${toggle("zh","중국어")}${hasPy?toggle("py","병음"):""}${toggle("ko","뜻")}</div></div>`;
+        S.innerHTML = units().map(u=>line(u,mode==="read"?u.headline:u.topic,u.pages[mode]+" · "+u[mode].length+(mode==="dialog"?"개 대사":"문장"))+
+          '<div class="panel study-box reading-block">'+u[mode].map((row,i)=>{
+            const [label,z,p,k]=mode==="read"?["",...row]:mode==="dialog"?[row[0],row[1],"",row[2]]:row;
+            const parts=[[prefs.zh,zh(z)],[prefs.py && hasPy,p?py(p):""],[prefs.ko,ko(k)]];
+            const visible=parts.filter(([show])=>show).map(v=>v[1]).join("");
+            const hidden=parts.filter(([show])=>!show).map(v=>v[1]).join("");
+            return `<div class="reading-row"><span class="line-no">${number(i+1)}</span><div>${label?'<span class="study-label">'+esc(label)+'</span>':""}${visible}${hidden?reveal("가린 부분",hidden):""}</div></div>`;
+          }).join("")+'</div>').join("");
+      }
+
+      function answerContent(q,checked) {
+        const value=normalize(drafts[q.id]||"");
+        const match=q.answers.some(a=>normalize(a)===value);
+        const status=checked?(match?"정답입니다.":"교재 답안과 표현이 달라요. 뜻과 어순, 지정 표현을 비교해 보세요."):"";
+        return `<div class="model">${status?'<p class="study-label">'+status+'</p>':""}<p class="study-meta">교재 정답 · p.${q.answerPage} · ${esc(q.cue)}</p>${zh(q.answers[0])}${py(q.pinyin)}${ko(q.explanation)}</div>`;
+      }
+      function renderWriting() {
+        const set=units();
+        C.innerHTML=`<div class="spread"><span class="study-meta">${set.length*3}문항 · 작성한 문장은 연습문제 점수와 별도로 저장됩니다.</span>${btn("toggle",prefs.reveal?"정답 모두 가리기":"정답 모두 보기",prefs.reveal,"chip","reveal")}</div>`;
+        S.innerHTML=set.map(u=>{
+          const qs=writing.filter(q=>q.lesson===u.l);
+          return line(u,u.topic,"p."+qs[0].page+" · 정답 p."+qs[0].answerPage)+qs.map(q=>`
+            <article class="panel study-box writing">
+              <div class="spread"><span class="study-label">4-${q.exercise}</span><div class="cluster">
+              <span class="hint" lang="zh-Hans" id="hint-${q.id}" hidden>${esc(q.cue)}</span>
+              ${btn("hint","지정 표현 보기",false,"text-button",q.id)}</div></div>
+              <h4><label for="draft-${q.id}">${esc(q.prompt)}</label></h4>
+              <textarea id="draft-${q.id}" data-draft="${q.id}" rows="1" maxlength="180" lang="zh-Hans" spellcheck="false" placeholder="중국어로 써 보세요.">${esc(drafts[q.id]||"")}</textarea>
+              <div class="actions">${btn("check","답안 확인",null,"primary",q.id)}
+                ${btn("answer",prefs.reveal?"정답 가리기":"정답 보기",prefs.reveal,"light",q.id)}
+                ${btn("clear","다시 쓰기",null,"text-button",q.id)}</div>
+              <div id="model-${q.id}" role="status">${prefs.reveal?answerContent(q,false):""}</div>
+            </article>`).join("");
+        }).join("");
+      }
+      function showModel(q,show,checked=false) {
+        const button=S.querySelector('[data-do="answer"][data-value="'+q.id+'"]');
+        button.textContent=show?"정답 가리기":"정답 보기";
+        button.setAttribute("aria-pressed",String(show));
+        $("model-"+q.id).innerHTML=show?answerContent(q,checked):"";
+      }
+      function writingAction(action,id) {
+        const q=byId.get(id), input=$("draft-"+id);
+        if(action==="hint"){
+          const hint=$("hint-"+id), button=S.querySelector('[data-do="hint"][data-value="'+id+'"]');
+          hint.hidden=!hint.hidden;
+          button.textContent=hint.hidden?"지정 표현 보기":"지정 표현 가리기";
+          button.setAttribute("aria-pressed",String(!hint.hidden));
+        } else if(action==="answer") {
+          showModel(q,!$("model-"+id).querySelector(".model"));
+        } else if(action==="check"){
+          drafts[id]=input.value; save();
+          if(!normalize(input.value)){
+            showModel(q,false);
+            $("model-"+id).textContent="중국어 문장을 입력하거나 정답 보기를 눌러 주세요.";
+            input.focus();
+          } else showModel(q,true,true);
+        } else if(action==="clear"){
+          input.value=""; delete drafts[id]; save(); showModel(q,false); input.focus();
+        }
+      }
+      let query="", index=0, pack=[], flipped=false;
+      const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s·…().]/gu,"").normalize("NFC");
+      const wordScope=()=>units().flatMap(u=>u.words).filter(w=>prefs.category==="all" || w.kind===prefs.category);
+      function resetPack() {
+        const needle=fold(query);
+        pack=wordScope().filter(w =>
+          (!prefs.only || !known.has(w.id)) &&
+          (!needle || [w.zh,w.ko,w.py].some(s=>fold(s).includes(needle)) || fold(w.py).includes(needle.replaceAll("v","u"))));
+        if(prefs.shuffle && !prefs.list) {
+          for(let i=pack.length-1;i>0;i--){
+            const j=Math.floor(Math.random()*(i+1));
+            [pack[i],pack[j]]=[pack[j],pack[i]];
+          }
+        }
+        index=0; flipped=false;
+      }
+      const categoryLabel={all:"모든 단어",new:"새 단어",extra:"페이지 하단 단어"};
+      function renderWords() {
+        C.innerHTML=`<div class="spread"><div class="switches">${btn("view","목록",prefs.list,"","list")}${btn("view","암기 카드",!prefs.list,"","cards")}</div>
+        <div class="cluster">${prefs.list?toggle("hidePy","병음 가리기")+toggle("hideKo","뜻 가리기"):toggle("reverse","뜻 보고 맞히기")+toggle("shuffle","순서 섞기")}</div></div>
+        <div class="word-tools"><input type="search" aria-label="단어 검색" placeholder="중국어, 병음, 한국어 검색" id="lookup" value="${esc(query)}">
+        <select id="category" aria-label="단어 구분">${Object.entries(categoryLabel).map(([key,name])=>'<option value="'+key+'"'+(key===prefs.category?" selected":"")+'>'+name+'</option>').join("")}</select>
+        ${toggle("only","미암기만")}</div>`;
+        resetPack(); paintWords();
+      }
+      const wordSrc=w=>w.l+"과 · "+w.src;
+      function paintWords() {
+        const scope=wordScope();
+        const done=scope.filter(w=>known.has(w.id)).length;
+        const info=`<p class="word-count" role="status">범위 내 암기 ${done} / ${scope.length}　·　표시 ${pack.length}개</p>`;
+        if(!pack.length){
+          S.innerHTML=info+`<div class="panel study-box spread"><p>${prefs.only && done===scope.length?"이 범위의 단어를 모두 외웠어요.":"조건에 맞는 단어가 없어요."}</p>${btn("unfilter","검색·필터 초기화",null,"light")}</div>`;
+          return;
+        }
+        if(!prefs.list){
+          const w=pack[index], learned=known.has(w.id);
+          const front=prefs.reverse?'<p class="front">'+esc(w.ko)+'</p>':zh(w.zh,"front");
+          const back=prefs.reverse?zh(w.zh,"back")+py(w.py):py(w.py)+ko(w.ko);
+          S.innerHTML=info+`<article class="panel flash">
+            <div class="spread"><span class="study-meta">${esc(wordSrc(w))}</span><span class="study-label">${index+1} / ${pack.length}</span></div>
+            <div class="card-face">${front}${flipped?back:""}${btn("flip",flipped?"답 가리기":"답 보기",flipped,"light")}</div>
+            <div class="spread">${btn("move","← 이전",null,"light",-1,pack.length===1)}
+            ${btn("know",learned?"암기 취소":"외웠어요",learned,"primary",w.id)}
+            ${btn("move","다음 →",null,"light",1,pack.length===1)}</div>
+          </article>`;
+          return;
+        }
+        S.innerHTML=info+'<div class="panel vocab"><div class="v-row v-head"><span>중국어 · 출처</span><span>병음</span><span>뜻</span><span>암기</span></div>'+
+        pack.map(w=>`<div class="v-row" id="row-${w.id}">
+          <div>${zh(w.zh)}<small>${esc(wordSrc(w))}</small></div>
+          <div>${prefs.hidePy?reveal("병음",py(w.py)):py(w.py)}</div>
+          <div class="def">${prefs.hideKo?reveal("뜻",ko(w.ko)):ko(w.ko)}</div>
+          ${btn("know",known.has(w.id)?"✓ 완료":"암기",known.has(w.id),"chip known",w.id)}
+        </div>`).join("")+'</div>';
+      }
+      function markKnown(id,b) {
+        const learned=!known.has(id);
+        if(learned) known.add(id); else known.delete(id);
+        save();
+        if(prefs.only) {
+          pack=pack.filter(w=>w.id!==id);
+          if(index>=pack.length) index=0;
+        } else if(!prefs.list && learned) index=(index+1)%pack.length;
+        if(prefs.list && pack.length) {
+          if(prefs.only) $("row-"+id).remove();
+          else {
+            b.textContent=learned?"✓ 완료":"암기";
+            b.setAttribute("aria-pressed",String(learned));
+          }
+          const scope=wordScope();
+          S.querySelector(".word-count").textContent="범위 내 암기 "+scope.filter(w=>known.has(w.id)).length+" / "+scope.length+"　·　표시 "+pack.length+"개";
+        } else { flipped=false; paintWords(); }
+      }
+      $("pages").addEventListener("click",e=>{
+        const b=e.target.closest("[data-page]");
+        if(!b || prefs.page===b.dataset.page) return;
+        prefs.page=b.dataset.page;
+        save();render();
+        window.scrollTo(0,0);
+      });
+      $("study").addEventListener("input",e=>{
+        const t=e.target;
+        if(t.id==="lookup") { query=t.value; resetPack(); paintWords(); }
+        else if(t.dataset.draft){
+          const id=t.dataset.draft;
+          drafts[id]=t.value; save();
+          if($("model-"+id).textContent) showModel(byId.get(id),false);
+        }
+      });
+      $("study").addEventListener("change",e=>{
+        if(e.target.id==="category"){
+          prefs.category=e.target.value; save();resetPack();paintWords();
+        }
+      });
+      $("study").addEventListener("click",e=>{
+        const b=e.target.closest("[data-do]");
+        if(!b || b.disabled) return;
+        const {do:action,value}=b.dataset;
+        if(action==="one"){
+          const box=b.nextElementSibling;
+          box.hidden=!box.hidden;
+          b.textContent=b.textContent.replace(/(보기|가리기)$/,box.hidden?"보기":"가리기");
+          b.setAttribute("aria-expanded",String(!box.hidden));return;
+        }
+        if(["hint","answer","check","clear"].includes(action)) return writingAction(action,value);
+        if(action==="know") return markKnown(value,b);
+        if(action==="move"){index=(index+Number(value)+pack.length)%pack.length;flipped=false;paintWords();return;}
+        if(action==="flip"){flipped=!flipped;paintWords();return;}
+        if(action==="lesson") { prefs.lesson=value; query=""; }
+        if(action==="mode") prefs.mode=value;
+        if(action==="view") prefs.list=value==="list";
+        if(action==="unfilter"){prefs.only=false;prefs.category="all";query="";}
+        if(action==="toggle"){
+          prefs[value]=!prefs[value];
+          if(value==="reverse"){flipped=false;save();paintWords();b.setAttribute("aria-pressed",String(prefs.reverse));return;}
+        }
+        if(!prefs.zh && !prefs.ko && (!prefs.py || prefs.mode==="dialog")){
+          if(value==="zh") prefs.ko=true;
+          else prefs.zh=true;
+        }
+        const fromBottom=$("study-next").contains(b);
+        save();render();
+        if(fromBottom) $("study-heading").scrollIntoView({block:"start"});
+      });
+      render();
+    })();
+
+  </script>
+</body>
+</html>
