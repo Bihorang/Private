@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="초급중국어회화 7~12과 문법, 본문, 작문, 단어 학습과 기말 연습. 보기형 빈칸, 문법 고치기, 빈칸 직접 쓰기, 중문 작문 54문항.">
+  <meta name="description" content="초급중국어회화 7~12과 문법, 본문, 작문, 단어 학습과 기말 연습. 보기형 빈칸, 문법 고치기, 빈칸 직접 쓰기, 중문 작문 등 총 61문항. 교수님 강조 4문항과 추가 작문 7문항 포함.">
   <title>초급중국어회화 기말 학습 · 7~12과</title>
   <style>
     :root {
@@ -318,6 +318,30 @@
       .sections .wrap { gap:0; justify-content:space-between; }
       .course-progress label { font-size:.69rem; }
     }
+    .priority-tag {
+      display:inline-flex; align-items:center; padding:4px 10px; border-radius:7px;
+      font-size:.83rem; font-weight:800; line-height:1.5; color:#804006;
+      background:#ffebbf; border:1px solid #eac67d; white-space:nowrap;
+    }
+    .writing.priority, .quiz:has(#priority-tag:not([hidden])) {
+      border-color:#d6a34c; box-shadow:inset 4px 0 #d49424;
+      background:linear-gradient(115deg,#fff9ea,var(--surface) 60%);
+    }
+    .writing.priority h4 { color:#653b0a; }
+    .number.starred { position:relative; }
+    .number.starred::before { content:"★"; position:absolute; top:-5px; right:-2px;
+      color:#995100; background:#ffe6a8; border-radius:45%; font-size:10px; line-height:13px; width:13px; }
+    .type[data-type=priority], .switches [data-value=priority] { color:#824704; background:#fff5d9; }
+    .type[data-type=priority][aria-pressed=true], .switches [data-value=priority][aria-pressed=true] {
+      background:#ffe2a4; border-color:#c5872c; color:#643600;
+    }
+    .write-switch { margin-bottom:8px; }
+    #study .writing .priority-tag { margin-inline-start:4px; }
+    .types { row-gap:6px; }
+    @media(max-width:540px) {
+      .write-switch { display:grid;grid-template-columns:1fr 1fr; }
+      .write-switch button { padding-inline:5px; }
+    }
   </style>
 </head>
 <body>
@@ -329,7 +353,7 @@
       </div>
       <div class="course-progress">
         <label for="progress"><span>문제 풀이</span><span id="global-count"></span></label>
-        <progress id="progress" value="0" max="54"></progress>
+        <progress id="progress" value="0" max="61"></progress>
       </div>
     </div>
   </header>
@@ -337,7 +361,7 @@
       <div class="wrap" id="pages">
         <button type="button" data-page="grammar">문법</button>
         <button type="button" data-page="reading">본문</button>
-        <button type="button" data-page="writing">4번 작문</button>
+        <button type="button" data-page="writing">작문</button>
         <button type="button" data-page="words">단어</button>
         <button type="button" data-page="quiz">연습문제</button>
       </div>
@@ -361,8 +385,10 @@
         <button class="type" type="button" data-type="fix" aria-pressed="false">문법 고치기</button>
         <button class="type" type="button" data-type="blank" aria-pressed="false">빈칸 직접 쓰기</button>
         <button class="type" type="button" data-type="write" aria-pressed="false">중문 작문</button>
+        <button class="type" type="button" data-type="priority" aria-pressed="false">★ 교수님 강조 4</button>
+        <button class="type" type="button" data-type="extra" aria-pressed="false">추가 작문 7</button>
       </div>
-      <label class="lesson-filter">범위
+      <label class="lesson-filter" id="quiz-scope">범위
         <select id="lesson">
           <option value="all">전 범위</option>
           <option value="7">7과</option><option value="8">8과</option><option value="9">9과</option>
@@ -381,6 +407,7 @@
           <div class="question-meta">
             <span class="lesson-tag" id="lesson-tag"></span>
             <span class="question-type" id="question-type"></span>
+            <span class="priority-tag" id="priority-tag" hidden>★ 교수님 강조</span>
             <span class="source-line" id="source-line"></span>
           </div>
           <h2 class="instruction" id="instruction" tabindex="-1"></h2>
@@ -428,7 +455,7 @@
       <nav class="panel navigator" aria-labelledby="navigator-title">
         <h2 id="navigator-title">문제 이동</h2>
         <div class="summary">
-          <span>확인 <strong id="scope-count">0/54</strong></span>
+          <span>확인 <strong id="scope-count">0/61</strong></span>
           <span>정답 <strong id="correct-count">0</strong></span>
           <span>오답 <strong id="wrong-count">0</strong></span>
         </div>
@@ -1018,7 +1045,8 @@
     "pinyin": "Wǒ dào jiā de shíhou, yǔ tūrán tíng le.",
     "exercise": 2,
     "page": 141,
-    "answerPage": 188
+    "answerPage": 188,
+    "priority": true
   },
   {
     "id": "10-write-3",
@@ -1144,7 +1172,8 @@
     "pinyin": "Gōngsī ràng wǒ qù Běijīng chūchāi.",
     "exercise": 1,
     "page": 153,
-    "answerPage": 189
+    "answerPage": 189,
+    "priority": true
   },
   {
     "id": "11-write-2",
@@ -1287,7 +1316,8 @@
     "pinyin": "Tā xià ge yuè jiùyào bìyè le.",
     "exercise": 1,
     "page": 165,
-    "answerPage": 190
+    "answerPage": 190,
+    "priority": true
   },
   {
     "id": "12-write-2",
@@ -1324,7 +1354,120 @@
     "pinyin": "Wǒ lái Běijīng yǐjīng sì nián le.",
     "exercise": 3,
     "page": 165,
-    "answerPage": 190
+    "answerPage": 190,
+    "priority": true
+  },
+  {
+    "id": "7-extra-1",
+    "lesson": 7,
+    "kind": "write",
+    "prompt": "푹 쉬세요.",
+    "meaning": "",
+    "answers": [
+      "好好儿休息。",
+      "你好好儿休息。",
+      "好好儿休息吧。",
+      "你好好儿休息吧。",
+      "请好好儿休息。"
+    ],
+    "pinyin": "Hǎohāor xiūxi.",
+    "cue": "好好儿",
+    "explanation": "好好儿는 어떻게 쉬어야 하는지를 나타내므로 동사 休息 앞에 씁니다. 상대방에게 권할 때는 주어를 생략할 수 있습니다.",
+    "extra": 1
+  },
+  {
+    "id": "8-extra-2",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "이게 저것보다 더 맛있어요.",
+    "meaning": "",
+    "answers": [
+      "这个比那个更好吃。"
+    ],
+    "pinyin": "Zhège bǐ nàge gèng hǎochī.",
+    "cue": "比…更…",
+    "explanation": "비교하는 두 대상은 这个와 那个입니다. 比 뒤에 비교 기준인 那个를 놓고, 更은 好吃 바로 앞에 씁니다.",
+    "extra": 2
+  },
+  {
+    "id": "8-extra-3",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "그는 나보다 키가 더 커요.",
+    "meaning": "",
+    "answers": [
+      "他比我还高。"
+    ],
+    "pinyin": "Tā bǐ wǒ hái gāo.",
+    "cue": "比…还…",
+    "explanation": "他比我高에 还를 더해 키 차이를 강조합니다. 이때 还는 hái로 읽고 형용사 高 앞에 둡니다.",
+    "extra": 3
+  },
+  {
+    "id": "9-extra-4",
+    "lesson": 9,
+    "kind": "write",
+    "prompt": "우리는 걸어서 병원에 가요.",
+    "meaning": "",
+    "answers": [
+      "我们走着去医院。"
+    ],
+    "pinyin": "Wǒmen zǒuzhe qù yīyuàn.",
+    "cue": "동사 + 着 + 동사",
+    "explanation": "走着는 병원에 가는 방식인 ‘걸어서’를 뜻합니다. 着는 첫 번째 동사 走 뒤에 붙입니다.",
+    "extra": 4
+  },
+  {
+    "id": "10-extra-5",
+    "lesson": 10,
+    "kind": "write",
+    "prompt": "(에어컨을) 제가 켤게요.",
+    "meaning": "",
+    "answers": [
+      "我来开。",
+      "我来开空调。",
+      "我来开吧。",
+      "我来开空调吧。"
+    ],
+    "pinyin": "Wǒ lái kāi.",
+    "cue": "我来 + 동사",
+    "explanation": "我来는 그 일을 자신이 맡겠다는 뜻입니다. 앞에서 에어컨 이야기를 했다면 开 뒤에 목적어 空调를 생략할 수 있습니다.",
+    "extra": 5
+  },
+  {
+    "id": "11-extra-6",
+    "lesson": 11,
+    "kind": "write",
+    "prompt": "동건의 여동생은 동건에게 상하이 기념품을 사 오라고 했어요.",
+    "meaning": "",
+    "answers": [
+      "东建的妹妹让他买上海的纪念品。",
+      "东建的妹妹让他买上海纪念品。",
+      "东建妹妹让他买上海的纪念品。",
+      "东建的妹妹让东建买上海的纪念品。"
+    ],
+    "pinyin": "Dōngjiàn de mèimei ràng tā mǎi Shànghǎi de jìniànpǐn.",
+    "cue": "A + 让 + B + 동사구",
+    "explanation": "부탁한 사람은 东建的妹妹이고, 기념품을 사는 사람은 他(동건)입니다. 让 뒤에는 행동할 사람과 그 행동을 차례로 씁니다.",
+    "extra": 6
+  },
+  {
+    "id": "12-extra-7",
+    "lesson": 12,
+    "kind": "write",
+    "prompt": "그녀가 한국을 떠난 지 반년이 됐어요.",
+    "meaning": "",
+    "answers": [
+      "她离开韩国半年了。",
+      "她离开韩国已经半年了。",
+      "她已经离开韩国半年了。",
+      "她离开韩国有半年了。",
+      "她离开韩国六个月了。"
+    ],
+    "pinyin": "Tā líkāi Hánguó bàn nián le.",
+    "cue": "离开 + 장소 + 기간 + 了",
+    "explanation": "离开韩国 뒤의 半年은 한국을 떠난 시점부터 지금까지 지난 시간입니다. 문장 끝의 了는 지금 반년이 됐음을 나타냅니다.",
+    "extra": 7
   }
 ]
   </script>
@@ -1340,6 +1483,8 @@
       blank: ["빈칸 직접 쓰기", "빈칸에 들어갈 표현만 중국어로 쓰세요."],
       write: ["중문 작문", "한국어 문장을 중국어로 옮기세요."]
     };
+    const isCollection = type => type === "priority" || type === "extra";
+    const modelLabel = q => q.extra ? "추가 작문 모범답안" : "교재 정답";
     const resultLabels = {
       correct: "정답", selfCorrect: "정답 · 직접 판정", wrong: "오답",
       compare: "답안 비교", seen: "정답 확인", draft: "작성 중"
@@ -1359,7 +1504,7 @@
           }
         }
         return {
-          type: Object.hasOwn(keys, saved.type) ? saved.type : "all",
+          type: (Object.hasOwn(keys, saved.type) || isCollection(saved.type)) ? saved.type : "all",
           lesson: ["7", "8", "9", "10", "11", "12"].includes(saved.lesson) ? saved.lesson : "all",
           currentId: byId.has(saved.currentId) ? saved.currentId : bank[0].id,
           round: restoreRound(saved.round), records
@@ -1414,6 +1559,7 @@
     }
 
     function filterBank() {
+      if (isCollection(state.type)) return bank.filter(item => item[state.type]);
       return bank.filter((item) => (state.type === "all" || item.kind === state.type)
         && (state.lesson === "all" || String(item.lesson) === state.lesson));
     }
@@ -1464,12 +1610,13 @@
       for (const item of deck) {
         const button = document.createElement("button");
         const status = getRecord(item).status;
-        button.className = "number";
+        button.className = item.priority ? "number starred" : "number";
+        if (item.priority) button.title = "★ 교수님 강조";
         button.type = "button";
         button.dataset.id = item.id;
         button.dataset.status = status;
         button.textContent = item.number;
-        button.setAttribute("aria-label", item.number + "번, " + item.lesson + "과, " + (resultLabels[status] || "미풀이"));
+        button.setAttribute("aria-label", item.number + "번, " + item.lesson + "과, " + (item.priority ? "교수님 강조, " : "") + (resultLabels[status] || "미풀이"));
         if (item.id === state.currentId) button.setAttribute("aria-current", "step");
         grid.append(button);
       }
@@ -1500,7 +1647,7 @@
       copy.append(title);
       const model = question.answers[0];
       const complete = question.prompt.includes("□") ? question.prompt.replace("□", model) : model;
-      if (question.kind === "write") addParagraph(copy, "교재 정답 · " + question.cue, "model-label");
+      if (question.kind === "write") addParagraph(copy, modelLabel(question) + " · " + question.cue, "model-label");
       if (question.kind === "fix") addParagraph(copy, "수정 예시", "model-label");
       const answer = document.createElement("div");
       answer.className = "answer";
@@ -1546,7 +1693,8 @@
       const [label, instruction] = keys[question.kind];
       const record = getRecord(question);
       $("lesson-tag").textContent = question.lesson + "과";
-      $("question-type").textContent = label;
+      $("question-type").textContent = question.extra ? "추가 작문 " + question.extra : label;
+      $("priority-tag").hidden = !question.priority;
       $("instruction").textContent = instruction;
       $("source-line").textContent = question.exercise
         ? "연습문제 4-" + question.exercise + " · p." + question.page + " / 정답 p." + question.answerPage
@@ -1598,6 +1746,7 @@
     }
 
     function setDeck({ focus = false } = {}) {
+      $("quiz-scope").hidden = isCollection(state.type);
       deck = filterBank().filter((item) => !state.round || state.round.ids.includes(item.id));
       if (!deck.some((item) => item.id === state.currentId)) state.currentId = deck[0]?.id || "";
       renderQuestion(focus);
@@ -1699,6 +1848,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.type === state.type));
       button.addEventListener("click", () => {
         state.type = button.dataset.type;
+        if (isCollection(state.type)) state.currentId = "";
         for (const candidate of typeButtons) candidate.setAttribute("aria-pressed", String(candidate === button));
         setDeck();
       });
@@ -1750,19 +1900,21 @@
       const book = JSON.parse($("study-data").textContent);
       const words = book.flatMap(unit => unit.words);
       const writing = bank.filter(q => q.kind === "write");
-      const titles = {grammar:"문법 학습", reading:"본문 읽기", writing:"연습문제 4번 작문", words:"단어장", quiz:"연습문제"};
+      const titles = {grammar:"문법 학습", reading:"본문 읽기", writing:"작문 학습", words:"단어장", quiz:"연습문제"};
       const studyKey = "chinese-conversation-step-2-study-7-12-v1";
       const keyOf = (object, key, fallback) => Object.hasOwn(object, key) ? key : fallback;
       const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
       const rich = value => esc(value).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       const modes = {read:"본문", dialog:"회화", patterns:"대표문장"};
-      const defaults = {page:Object.keys(state.records).length ? "quiz" : "grammar", lesson:"7", mode:"read", zh:true, py:true, ko:true, mask:false, reveal:false, list:true, only:false, reverse:false, category:"all", shuffle:false, hidePy:false, hideKo:false};
+      const sets = {all:"전체 작문", textbook:"교재 4번", priority:"★ 교수님 강조 4", extra:"추가 작문 7"};
+      const defaults = {set:"all",page:Object.keys(state.records).length ? "quiz" : "grammar", lesson:"7", mode:"read", zh:true, py:true, ko:true, mask:false, reveal:false, list:true, only:false, reverse:false, category:"all", shuffle:false, hidePy:false, hideKo:false};
       let prefs = {...defaults}, known = new Set(), drafts = {};
       try {
         const saved = JSON.parse(localStorage.getItem(studyKey) || "{}");
         for (const k in defaults) if (typeof saved?.prefs?.[k] === typeof defaults[k]) prefs[k] = saved.prefs[k];
         prefs.page = keyOf(titles, prefs.page, defaults.page);
         prefs.mode = keyOf(modes, prefs.mode, "read");
+        prefs.set = keyOf(sets, prefs.set, "all");
         if (!["all","new","extra"].includes(prefs.category)) prefs.category = "all";
         if (!["all",...book.map(u => String(u.l))].includes(prefs.lesson)) prefs.lesson = "7";
         if (Array.isArray(saved?.known)) known = new Set(words.filter(w=>saved.known.includes(w.id)).map(w=>w.id));
@@ -1796,8 +1948,10 @@
         if (page==="quiz") return;
         $("study-title").textContent = titles[page];
         $("chapters").innerHTML = chapter("all")+book.map(u=>chapter(u.l)).join("");
+        const collection = page === "writing" && isCollection(prefs.set);
+        $("chapters").hidden = collection;
         const l = Number(prefs.lesson);
-        $("study-next").innerHTML = prefs.lesson==="all" ? "" :
+        $("study-next").innerHTML = collection || prefs.lesson==="all" ? "" :
           btn("lesson","← 이전 과",null,"light",l-1,l===7)+btn("lesson","다음 과 →",null,"light",l+1,l===12);
         ({grammar:renderRules,reading:renderReading,writing:renderWriting,words:renderWords})[page]();
       }
@@ -1831,17 +1985,24 @@
       function answerContent(q,checked) {
         const value=normalize(drafts[q.id]||"");
         const match=q.answers.some(a=>normalize(a)===value);
-        const status=checked?(match?"정답입니다.":"교재 답안과 표현이 달라요. 뜻과 어순, 지정 표현을 비교해 보세요."):"";
-        return `<div class="model">${status?'<p class="study-label">'+status+'</p>':""}<p class="study-meta">교재 정답 · p.${q.answerPage} · ${esc(q.cue)}</p>${zh(q.answers[0])}${py(q.pinyin)}${ko(q.explanation)}</div>`;
+        const status=checked?(match?"정답입니다.":"모범답안과 표현이 달라요. 뜻과 어순, 지정 표현을 비교해 보세요."):"";
+        return `<div class="model">${status?'<p class="study-label">'+status+'</p>':""}<p class="study-meta">${modelLabel(q)}${q.answerPage?" · p."+q.answerPage:""} · ${esc(q.cue)}</p>${zh(q.answers[0])}${py(q.pinyin)}${ko(q.explanation)}</div>`;
       }
       function renderWriting() {
-        const set=units();
-        C.innerHTML=`<div class="spread"><span class="study-meta">${set.length*3}문항 · 작성한 문장은 연습문제 점수와 별도로 저장됩니다.</span>${btn("toggle",prefs.reveal?"정답 모두 가리기":"정답 모두 보기",prefs.reveal,"chip","reveal")}</div>`;
+        const collection=isCollection(prefs.set);
+        const set=collection ? book : units();
+        const selected=writing.filter(q=>set.some(u=>u.l===q.lesson) &&
+          (collection ? q[prefs.set] : prefs.set==="all" || q.exercise));
+        C.innerHTML=`<div class="switches write-switch" role="group" aria-label="작문 모음">${Object.entries(sets).map(([key,label])=>btn("set",label,prefs.set===key,"",key)).join("")}</div>
+          <div class="spread"><span class="study-meta">${collection?"전 범위 · ":""}${selected.length}문항 · 작성한 문장은 연습문제 점수와 별도로 저장됩니다.</span>${btn("toggle",prefs.reveal?"정답 모두 가리기":"정답 모두 보기",prefs.reveal,"chip","reveal")}</div>`;
         S.innerHTML=set.map(u=>{
-          const qs=writing.filter(q=>q.lesson===u.l);
-          return line(u,u.topic,"p."+qs[0].page+" · 정답 p."+qs[0].answerPage)+qs.map(q=>`
-            <article class="panel study-box writing">
-              <div class="spread"><span class="study-label">4-${q.exercise}</span><div class="cluster">
+          const qs=selected.filter(q=>q.lesson===u.l);
+          if(!qs.length) return "";
+          const ref=qs.find(q=>q.exercise);
+          const source=ref?"교재 4번 p."+ref.page+" · 정답 p."+ref.answerPage:"추가 작문";
+          return line(u,u.topic,source)+qs.map(q=>`
+            <article class="panel study-box writing${q.priority?" priority":""}">
+              <div class="spread"><div class="cluster"><span class="study-label">${q.extra?"추가 작문 "+q.extra:"4-"+q.exercise}</span>${q.priority?'<span class="priority-tag">★ 교수님 강조</span>':""}</div><div class="cluster">
               <span class="hint" lang="zh-Hans" id="hint-${q.id}" hidden>${esc(q.cue)}</span>
               ${btn("hint","지정 표현 보기",false,"text-button",q.id)}</div></div>
               <h4><label for="draft-${q.id}">${esc(q.prompt)}</label></h4>
@@ -1989,6 +2150,7 @@
         if(action==="flip"){flipped=!flipped;paintWords();return;}
         if(action==="lesson") { prefs.lesson=value; query=""; }
         if(action==="mode") prefs.mode=value;
+        if(action==="set") { prefs.set=value; prefs.reveal=false; }
         if(action==="view") prefs.list=value==="list";
         if(action==="unfilter"){prefs.only=false;prefs.category="all";query="";}
         if(action==="toggle"){
