@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="초급중국어회화 7~12과 문법, 본문, 작문, 단어 학습과 기말 연습. 보기형 빈칸, 문법 고치기, 빈칸 직접 쓰기, 중문 작문 등 총 61문항. 교수님 강조 4문항과 추가 작문 7문항 포함.">
+  <meta name="description" content="초급중국어회화 7~12과 문법, 본문, 작문, 단어 학습과 기말 연습. 보기형 빈칸, 문법 고치기, 빈칸 직접 쓰기, 중문 작문 등 총 62문항. 교수님 강조 4문항과 추가 작문 8문항 포함.">
   <title>초급중국어회화 기말 학습 · 7~12과</title>
   <style>
     :root {
@@ -354,7 +354,7 @@
       </div>
       <div class="course-progress">
         <label for="progress"><span>문제 풀이</span><span id="global-count"></span></label>
-        <progress id="progress" value="0" max="61"></progress>
+        <progress id="progress" value="0" max="62"></progress>
       </div>
     </div>
   </header>
@@ -387,7 +387,7 @@
         <button class="type" type="button" data-type="blank" aria-pressed="false">빈칸 직접 쓰기</button>
         <button class="type" type="button" data-type="write" aria-pressed="false">중문 작문</button>
         <button class="type" type="button" data-type="priority" aria-pressed="false">★ 교수님 강조 4</button>
-        <button class="type" type="button" data-type="extra" aria-pressed="false">추가 작문 7</button>
+        <button class="type" type="button" data-type="extra" aria-pressed="false">추가 작문 8</button>
       </div>
       <label class="lesson-filter" id="quiz-scope">범위
         <select id="lesson">
@@ -456,7 +456,7 @@
       <nav class="panel navigator" aria-labelledby="navigator-title">
         <h2 id="navigator-title">문제 이동</h2>
         <div class="summary">
-          <span>확인 <strong id="scope-count">0/61</strong></span>
+          <span>확인 <strong id="scope-count">0/62</strong></span>
           <span>정답 <strong id="correct-count">0</strong></span>
           <span>오답 <strong id="wrong-count">0</strong></span>
         </div>
@@ -1469,6 +1469,23 @@
     "cue": "离开 + 장소 + 기간 + 了",
     "explanation": "离开韩国 뒤의 半年은 한국을 떠난 시점부터 지금까지 지난 시간입니다. 문장 끝의 了는 지금 반년이 됐음을 나타냅니다.",
     "extra": 7
+  },
+  {
+    "id": "8-extra-8",
+    "lesson": 8,
+    "kind": "write",
+    "prompt": "그는 오늘 전화를 다섯 번 했다.",
+    "meaning": "",
+    "answers": [
+      "他今天打了五次电话。",
+      "今天他打了五次电话。",
+      "他今天打了5次电话。",
+      "今天他打了5次电话。"
+    ],
+    "pinyin": "Tā jīntiān dǎle wǔ cì diànhuà.",
+    "cue": "打电话 · 次",
+    "explanation": "전화를 건 횟수는 五次로 나타냅니다. 打电话에서는 동사 打 뒤에 了를 붙이고, 五次를 목적어 电话 앞에 두어 打了五次电话라고 씁니다.",
+    "extra": 8
   }
 ]
   </script>
@@ -1907,7 +1924,7 @@
       const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
       const rich = value => esc(value).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       const modes = {read:"본문", dialog:"회화", patterns:"대표문장"};
-      const sets = {all:"전체 작문", textbook:"교재 4번", priority:"★ 교수님 강조 4", extra:"추가 작문 7"};
+      const sets = {all:"전체 작문", textbook:"교재 4번", priority:"★ 교수님 강조 4", extra:"추가 작문 8"};
       const defaults = {set:"all",page:Object.keys(state.records).length ? "quiz" : "grammar", lesson:"7", mode:"read", zh:true, py:true, ko:true, mask:false, grammarPy:true, reveal:false, list:true, only:false, reverse:false, category:"all", shuffle:false, hidePy:false, hideKo:false};
       let prefs = {...defaults}, known = new Set(), drafts = {};
       try {
